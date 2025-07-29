@@ -39,14 +39,14 @@ export default function Home() {
       <main className="flex-1 px-4 py-2 sm:px-6">
         <div className="mx-auto max-w-md space-y-4">
           <div className="grid grid-cols-2 gap-4">
-            <Link href="/jodi-finder">
+            <Link href="/jodi-finder" className="mb-4">
               <InfoCard
                 icon={Search}
                 title="First Prize Last Jodi Number"
                 iconBgColor="bg-pink-500"
               />
             </Link>
-            <Link href="/last-number">
+            <Link href="/last-number" className="mb-4">
               <InfoCard
                 icon={Search}
                 title="First Prize Last Number"
