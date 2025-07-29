@@ -25,39 +25,38 @@ export default function Home() {
             <InfoCard
               icon={Search}
               title="First Prize Last Jodi Number"
-              iconColor="text-pink-500"
+              iconBgColor="bg-pink-500"
             />
             <InfoCard
               icon={Search}
               title="First Prize Last Number"
-              iconColor="text-cyan-400"
+              iconBgColor="bg-cyan-400"
             />
           </div>
           <InfoCard
             icon={DollarSign}
             title="Lucky Number Search"
-            iconColor="text-orange-500"
+            iconBgColor="bg-orange-500"
           />
           <div className="grid grid-cols-2 gap-4">
             <InfoCard
               icon={Grid}
               title="Number Pattern"
-              iconColor="text-teal-400"
+              iconBgColor="bg-teal-400"
             />
             <InfoCard
               icon={Grid}
               title="Number Combination"
-              iconColor="text-purple-500"
+              iconBgColor="bg-purple-500"
             />
           </div>
           <InfoCard
             icon={Share2}
             title="Share This App"
-            iconColor="text-indigo-500"
+            iconBgColor="bg-indigo-500"
           />
         </div>
       </main>
-      <footer className="py-6 text-center text-sm text-white/60" />
     </div>
   );
 }
