@@ -103,9 +103,9 @@ export default function JodiFinderPage() {
             <Table>
               <TableHeader>
                 <TableRow className="border-b-gray-200 hover:bg-transparent">
-                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px] p-2">Date</TableHead>
+                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px] p-1 h-10">Date</TableHead>
                   {timeSlots.map((slot) => (
-                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px] p-2">{slot}</TableHead>
+                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px] p-1 h-10">{slot}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
