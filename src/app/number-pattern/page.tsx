@@ -2,7 +2,7 @@
 "use client";
 
 import Link from 'next/link';
-import { ArrowLeft, List, Hand, Search } from 'lucide-react';
+import { ArrowLeft, List, Youtube } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { CircularPattern } from '@/components/circular-pattern';
@@ -31,16 +31,24 @@ const NumberPatternPage = () => {
       <footer className="p-4 bg-white rounded-t-3xl shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)]">
         <div className="mx-auto max-w-md space-y-4">
           <Link href="/jodi-finder" passHref>
-             <Button className="w-full h-14 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-lg text-base font-semibold shadow-lg">
-                <List className="mr-2 h-6 w-6" />
-                Show First Prize Last Number Full List
-            </Button>
+             <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
+                <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-500 mr-4">
+                      <List className="h-6 w-6 text-white" />
+                    </div>
+                    <span className="font-semibold text-black">Show First Prize Last Number Full List</span>
+                </div>
+             </Card>
           </Link>
           <Link href="/lucky-number-search" passHref>
-             <Button variant="outline" className="w-full h-14 bg-white border-2 border-teal-300 text-black rounded-lg text-base font-semibold shadow-lg hover:bg-teal-50">
-                <Hand className="mr-2 h-6 w-6 text-teal-400" />
-                Click Here To Know The Lucky Number
-            </Button>
+            <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
+                <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-500 mr-4">
+                      <Youtube className="h-6 w-6 text-white" />
+                    </div>
+                    <span className="font-semibold text-black">View this ad to know the Lucky Number</span>
+                </div>
+            </Card>
           </Link>
         </div>
       </footer>
