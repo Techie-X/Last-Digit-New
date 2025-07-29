@@ -103,21 +103,21 @@ export default function JodiFinderPage() {
             <Table>
               <TableHeader>
                 <TableRow className="border-b-gray-200 hover:bg-transparent">
-                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px]">Date</TableHead>
+                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px] p-2">Date</TableHead>
                   {timeSlots.map((slot) => (
-                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px]">{slot}</TableHead>
+                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px] p-2">{slot}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
-                    <TableCell className="font-medium text-center text-[13px]">{date}</TableCell>
+                    <TableCell className="font-medium text-center text-[13px] p-2">{date}</TableCell>
                     {timeSlots.map(slot => {
                       const number = times[slot as keyof typeof times] || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className="text-center text-[13px]">
+                        <TableCell key={slot} className="text-center text-[13px] p-2">
                            <span className={`transition-all duration-300 font-bold ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
