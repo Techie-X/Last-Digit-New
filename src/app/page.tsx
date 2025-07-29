@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Search, DollarSign, Grid, Share2 } from "lucide-react";
+import { Search, DollarSign, Grid, Share2, BarChart } from "lucide-react";
 import { InfoCard } from "@/components/info-card";
 
 const Header = () => (
@@ -62,11 +62,13 @@ export default function Home() {
             />
           </Link>
           <div className="grid grid-cols-2 gap-4">
-            <InfoCard
-              icon={Grid}
-              title="Number Pattern"
-              iconBgColor="bg-teal-400"
-            />
+            <Link href="/number-pattern">
+              <InfoCard
+                icon={BarChart}
+                title="Number Pattern"
+                iconBgColor="bg-teal-400"
+              />
+            </Link>
             <InfoCard
               icon={Grid}
               title="Number Combination"
