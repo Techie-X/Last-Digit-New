@@ -54,7 +54,7 @@ export default function JodiFinderPage() {
       </header>
       
       <main className="flex-1 p-4">
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-xl">
           <div className="relative mb-6">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
             <Input
@@ -67,26 +67,26 @@ export default function JodiFinderPage() {
             />
           </div>
 
-          <Card className="bg-white border">
+          <Card className="bg-white border rounded-md overflow-hidden">
             <Table>
               <TableHeader>
                 <TableRow className="border-b-gray-200 hover:bg-transparent">
-                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center rounded-tl-lg">Date</TableHead>
-                  {timeSlots.map((slot, index) => (
-                    <TableHead key={slot} className={`text-white font-bold bg-orange-600 text-center ${index === timeSlots.length - 1 ? 'rounded-tr-lg' : ''}`}>{slot}</TableHead>
+                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px]">Date</TableHead>
+                  {timeSlots.map((slot) => (
+                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px]">{slot}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {jodiData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
-                    <TableCell className="font-medium text-center">{date}</TableCell>
+                    <TableCell className="font-medium text-center text-[13px]">{date}</TableCell>
                     {timeSlots.map(slot => {
                       const number = times[slot as keyof typeof times] || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className="text-center">
-                           <span className={`transition-all duration-300 font-bold text-lg ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
+                        <TableCell key={slot} className="text-center text-[13px]">
+                           <span className={`transition-all duration-300 font-bold ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
                         </TableCell>
