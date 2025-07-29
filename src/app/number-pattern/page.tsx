@@ -33,8 +33,8 @@ const NumberPatternPage = () => {
           <Link href="/jodi-finder" passHref>
              <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
                 <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-500 mr-4">
-                      <List className="h-6 w-6 text-white" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-4">
+                      <List className="h-6 w-6 text-purple-600" />
                     </div>
                     <span className="font-semibold text-black">Show First Prize Last Number Full List</span>
                 </div>
@@ -43,10 +43,10 @@ const NumberPatternPage = () => {
           <Link href="/lucky-number-search" passHref>
             <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
                 <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-500 mr-4">
-                      <Youtube className="h-6 w-6 text-white" />
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 mr-4">
+                      <Youtube className="h-6 w-6 text-red-600" />
                     </div>
-                    <span className="font-semibold text-black">View this ad to know the Lucky Number</span>
+                    <span className="font-normal text-black">View this ad to know the Lucky Number</span>
                 </div>
             </Card>
           </Link>
