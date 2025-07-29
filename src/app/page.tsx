@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -36,8 +37,8 @@ export default function Home() {
     <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c]">
       <Header />
       <main className="flex-1 px-4 py-2 sm:px-6">
-        <div className="mx-auto max-w-md space-y-4">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="mx-auto max-w-md space-y-2.5">
+          <div className="grid grid-cols-2 gap-2.5">
             <Link href="/jodi-finder">
               <InfoCard
                 icon={Search}
@@ -60,7 +61,7 @@ export default function Home() {
               iconBgColor="bg-orange-500"
             />
           </Link>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-2.5">
             <InfoCard
               icon={Grid}
               title="Number Pattern"
