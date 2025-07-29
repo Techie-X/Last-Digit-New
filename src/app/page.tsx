@@ -7,13 +7,13 @@ const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
     <div className="mb-4 bg-orange-500 rounded-full p-2">
       <svg
-        width="60"
-        height="60"
+        width="40"
+        height="40"
         viewBox="0 0 100 100"
         xmlns="http://www.w3.org/2000/svg"
       >
         <path
-          d="M50 42.5C50 42.5 57.5 57.5 57.5 67.5C57.5 74.14 54.14 77.5 50 77.5C45.86 77.5 42.5 74.14 42.5 67.5C42.5 57.5 50 42.5 50 42.5Z"
+          d="M50 35C50 35 60 55 60 65C60 72.76 55.76 79 50 79C44.24 79 40 72.76 40 65C40 55 50 35 50 35Z"
           fill="white"
         />
         <circle cx="50" cy="50" r="30" stroke="white" strokeWidth="2" fill="none" />
