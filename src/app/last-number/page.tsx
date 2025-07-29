@@ -3,7 +3,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Search } from 'lucide-react';
+import { ArrowLeft, Search, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -18,26 +18,58 @@ import { Card } from '@/components/ui/card';
 
 // Mock data for demonstration purposes
 const lastNumberData = [
-  { date: '15-07-24', times: { '11 AM': '4', '12 PM': '8', '04 PM': '1', '07 PM': '6', '09 PM': '3' } },
-  { date: '14-07-24', times: { '11 AM': '2', '12 PM': '5', '04 PM': '', '07 PM': '9', '09 PM': '0' } },
-  { date: '13-07-24', times: { '11 AM': '7', '12 PM': '4', '04 PM': '3', '07 PM': '6', '09 PM': '1' } },
-  { date: '12-07-24', times: { '11 AM': '9', '12 PM': '1', '04 PM': '4', '07 PM': '', '09 PM': '8' } },
-  { date: '11-07-24', times: { '11 AM': '0', '12 PM': '6', '04 PM': '7', '07 PM': '2', '09 PM': '5' } },
+    { date: '15-07-24', times: { '11 AM': '4', '12 PM': '8', '04 PM': '1', '07 PM': '6', '09 PM': '3' } },
+    { date: '14-07-24', times: { '11 AM': '2', '12 PM': '5', '04 PM': '', '07 PM': '9', '09 PM': '0' } },
+    { date: '13-07-24', times: { '11 AM': '7', '12 PM': '4', '04 PM': '3', '07 PM': '6', '09 PM': '1' } },
+    { date: '12-07-24', times: { '11 AM': '9', '12 PM': '1', '04 PM': '4', '07 PM': '', '09 PM': '8' } },
+    { date: '11-07-24', times: { '11 AM': '0', '12 PM': '6', '04 PM': '7', '07 PM': '2', '09 PM': '5' } },
+    { date: '10-07-24', times: { '11 AM': '1', '12 PM': '2', '04 PM': '3', '07 PM': '4', '09 PM': '5' } },
+    { date: '09-07-24', times: { '11 AM': '6', '12 PM': '7', '04 PM': '8', '07 PM': '', '09 PM': '9' } },
+    { date: '08-07-24', times: { '11 AM': '0', '12 PM': '1', '04 PM': '2', '07 PM': '3', '09 PM': '4' } },
+    { date: '07-07-24', times: { '11 AM': '5', '12 PM': '6', '04 PM': '7', '07 PM': '8', '09 PM': '9' } },
+    { date: '06-07-24', times: { '11 AM': '0', '12 PM': '2', '04 PM': '4', '07 PM': '6', '09 PM': '8' } },
+    { date: '05-07-24', times: { '11 AM': '1', '12 PM': '3', '04 PM': '5', '07 PM': '7', '09 PM': '9' } },
+    { date: '04-07-24', times: { '11 AM': '2', '12 PM': '4', '04 PM': '', '07 PM': '6', '09 PM': '8' } },
+    { date: '03-07-24', times: { '11 AM': '3', '12 PM': '5', '04 PM': '7', '07 PM': '9', '09 PM': '1' } },
+    { date: '02-07-24', times: { '11 AM': '4', '12 PM': '6', '04 PM': '8', '07 PM': '', '09 PM': '0' } },
+    { date: '01-07-24', times: { '11 AM': '5', '12 PM': '7', '04 PM': '9', '07 PM': '1', '09 PM': '2' } },
+    { date: '30-06-24', times: { '11 AM': '6', '12 PM': '8', '04 PM': '0', '07 PM': '2', '09 PM': '3' } },
+    { date: '29-06-24', times: { '11 AM': '7', '12 PM': '9', '04 PM': '1', '07 PM': '3', '09 PM': '4' } },
+    { date: '28-06-24', times: { '11 AM': '8', '12 PM': '0', '04 PM': '', '07 PM': '2', '09 PM': '5' } },
+    { date: '27-06-24', times: { '11 AM': '9', '12 PM': '1', '04 PM': '3', '07 PM': '4', '09 PM': '6' } },
+    { date: '26-06-24', times: { '11 AM': '0', '12 PM': '2', '04 PM': '4', '07 PM': '5', '09 PM': '7' } },
 ];
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
+const ITEMS_PER_PAGE = 10;
 
 export default function LastNumberFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [currentPage, setCurrentPage] = useState(0);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 1);
     setSearchQuery(value);
   };
-
-  const hasMatches = lastNumberData.some(row => 
+  
+  const pageCount = Math.ceil(lastNumberData.length / ITEMS_PER_PAGE);
+  const paginatedData = lastNumberData.slice(
+    currentPage * ITEMS_PER_PAGE,
+    (currentPage + 1) * ITEMS_PER_PAGE
+  );
+  
+  const hasMatches = paginatedData.some(row => 
     Object.values(row.times).some(num => num.includes(searchQuery) && searchQuery)
   );
+  
+  const goToPreviousPage = () => {
+    setCurrentPage((prev) => (prev > 0 ? prev - 1 : prev));
+  };
+
+  const goToNextPage = () => {
+    setCurrentPage((prev) => (prev < pageCount - 1 ? prev + 1 : prev));
+  };
+
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-white text-black">
@@ -78,7 +110,7 @@ export default function LastNumberFinderPage() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {lastNumberData.map(({ date, times }) => (
+                {paginatedData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
                     <TableCell className="font-medium text-center text-[13px]">{date}</TableCell>
                     {timeSlots.map(slot => {
@@ -97,6 +129,20 @@ export default function LastNumberFinderPage() {
               </TableBody>
             </Table>
           </Card>
+          
+          <div className="flex justify-center items-center gap-4 mt-6">
+            <Button onClick={goToPreviousPage} disabled={currentPage === 0} variant="outline">
+              <ChevronLeft className="h-4 w-4" />
+              Previous
+            </Button>
+            <span className="text-sm font-medium">
+              Page {currentPage + 1} of {pageCount}
+            </span>
+            <Button onClick={goToNextPage} disabled={currentPage === pageCount - 1} variant="outline">
+              Next
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
           
           {searchQuery && !hasMatches && (
             <p className="text-center text-gray-500 mt-6">No results found for "{searchQuery}"</p>
