@@ -131,14 +131,14 @@ export default function LastNumberFinderPage() {
           </Card>
           
           <div className="flex justify-center items-center gap-4 mt-6">
-            <Button onClick={goToPreviousPage} disabled={currentPage === 0} variant="outline">
+            <Button onClick={goToPreviousPage} disabled={currentPage === 0} variant="outline" className="bg-white text-black hover:bg-gray-100">
               <ChevronLeft className="h-4 w-4" />
               Previous
             </Button>
-            <span className="text-sm font-medium">
+            <span className="text-sm font-medium text-black">
               Page {currentPage + 1} of {pageCount}
             </span>
-            <Button onClick={goToNextPage} disabled={currentPage === pageCount - 1} variant="outline">
+            <Button onClick={goToNextPage} disabled={currentPage === pageCount - 1} variant="outline" className="bg-white text-black hover:bg-gray-100">
               Next
               <ChevronRight className="h-4 w-4" />
             </Button>
