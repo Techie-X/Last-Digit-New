@@ -27,9 +27,9 @@ const NumberPatternPage = () => {
             <CircularPattern />
         </div>
         
-        <div className="w-full max-w-md space-y-4">
+        <div className="w-full max-w-md space-y-1">
             <Link href="/last-number">
-              <Card className="bg-white p-4 rounded-lg shadow-md">
+              <Card className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center mr-4">
                     <List className="h-6 w-6 text-white" />
@@ -39,7 +39,7 @@ const NumberPatternPage = () => {
               </Card>
             </Link>
             <Link href="/lucky-number-search">
-              <Card className="bg-white p-4 rounded-lg shadow-md">
+              <Card className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
                 <div className="flex items-center">
                   <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center mr-4">
                     <Youtube className="h-6 w-6 text-white" />
