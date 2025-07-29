@@ -27,16 +27,16 @@ const NumberPatternPage = () => {
             <CircularPattern />
         </div>
         
-        <div className="w-full max-w-md space-y-2 mt-4">
+        <div className="w-full max-w-md space-y-4 mt-4">
           <Link href="/jodi-finder" passHref>
-             <Card className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
-                <div className="flex items-center p-4 bg-white">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 mr-4">
-                      <List className="h-6 w-6 text-white" />
-                    </div>
-                    <span className="font-semibold text-black text-sm">Show First Prize Last Number Full List</span>
+            <Card className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
+              <div className="flex items-center p-4 bg-white">
+                <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 mr-4">
+                  <List className="h-6 w-6 text-white" />
                 </div>
-             </Card>
+                <span className="font-semibold text-black text-sm">Show First Prize Last Number Full List</span>
+              </div>
+            </Card>
           </Link>
           <Link href="/lucky-number-search" passHref>
             <Card className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
