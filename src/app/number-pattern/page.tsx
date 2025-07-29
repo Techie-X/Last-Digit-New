@@ -27,6 +27,28 @@ const NumberPatternPage = () => {
             <CircularPattern />
         </div>
         
+        <div className="w-full max-w-md space-y-4">
+            <Link href="/last-number">
+              <Card className="bg-white p-4 rounded-lg shadow-md">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center mr-4">
+                    <List className="h-6 w-6 text-white" />
+                  </div>
+                  <span className="font-semibold text-sm text-gray-800">Show First Prize Last Number Full List</span>
+                </div>
+              </Card>
+            </Link>
+            <Link href="/lucky-number-search">
+              <Card className="bg-white p-4 rounded-lg shadow-md">
+                <div className="flex items-center">
+                  <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center mr-4">
+                    <Youtube className="h-6 w-6 text-white" />
+                  </div>
+                  <span className="font-semibold text-sm text-gray-800">View this ad to know the Lucky Number</span>
+                </div>
+              </Card>
+            </Link>
+          </div>
       </main>
     </div>
   );
