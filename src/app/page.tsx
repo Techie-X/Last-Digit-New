@@ -7,7 +7,7 @@ import { InfoCard } from "@/components/info-card";
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
     <div className="mb-4">
-      <svg
+    <svg
         width="80"
         height="80"
         viewBox="0 0 100 100"
@@ -15,7 +15,7 @@ const Header = () => (
       >
         <circle cx="50" cy="50" r="48" fill="#FF6A00" />
         <path
-          d="M50 35 C50 35 60 45 60 55 C60 65 50 75 50 75 C50 75 40 65 40 55 C40 45 50 35 50 35 Z"
+          d="M50 25 C50 25 65 40 65 55 C65 70 50 85 50 85 C50 85 35 70 35 55 C35 40 50 25 50 25 Z"
           fill="white"
         />
         <circle cx="50" cy="50" r="25" stroke="white" strokeWidth="2" fill="none" />
@@ -53,11 +53,13 @@ export default function Home() {
               />
             </Link>
           </div>
-          <InfoCard
-            icon={DollarSign}
-            title="Lucky Number Search"
-            iconBgColor="bg-orange-500"
-          />
+          <Link href="/lucky-number-search">
+            <InfoCard
+              icon={DollarSign}
+              title="Lucky Number Search"
+              iconBgColor="bg-orange-500"
+            />
+          </Link>
           <div className="grid grid-cols-2 gap-4">
             <InfoCard
               icon={Grid}
