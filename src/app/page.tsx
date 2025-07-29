@@ -7,8 +7,8 @@ const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
     <div className="mb-4 bg-orange-500 rounded-full p-2">
       <svg
-        width="80"
-        height="80"
+        width="60"
+        height="60"
         viewBox="0 0 100 100"
         xmlns="http://www.w3.org/2000/svg"
       >
