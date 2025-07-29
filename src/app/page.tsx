@@ -5,23 +5,6 @@ import { InfoCard } from "@/components/info-card";
 
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
-    <div className="mb-4 bg-orange-500 rounded-full p-2">
-      <svg
-        width="40"
-        height="40"
-        viewBox="0 0 100 100"
-        xmlns="http://www.w3.org/2000/svg"
-      >
-        <path
-          d="M50 35C50 35 60 55 60 65C60 72.76 55.76 79 50 79C44.24 79 40 72.76 40 65C40 55 50 35 50 35Z"
-          fill="white"
-        />
-        <circle cx="50" cy="50" r="30" stroke="white" strokeWidth="2" fill="none" />
-        <circle cx="50" cy="50" r="40" stroke="white" strokeWidth="2" fill="none" />
-        <line x1="10" y1="50" x2="90" y2="50" stroke="white" strokeWidth="2" />
-        <line x1="50" y1="10" x2="50" y2="90" stroke="white" strokeWidth="2" />
-      </svg>
-    </div>
     <h1 className="text-4xl font-bold tracking-wider text-white">
       LAST DIGIT
     </h1>
