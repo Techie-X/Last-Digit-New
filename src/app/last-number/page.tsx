@@ -103,22 +103,22 @@ export default function LastNumberFinderPage() {
             <Table>
               <TableHeader>
                 <TableRow className="border-b-gray-200 hover:bg-transparent">
-                  <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center text-[14px] p-1 h-10">Date</TableHead>
+                  <TableHead className="w-[100px] text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10">Date</TableHead>
                   {timeSlots.map((slot) => (
-                    <TableHead key={slot} className="text-white font-bold bg-orange-600 text-center text-[14px] p-1 h-10">{slot}</TableHead>
+                    <TableHead key={slot} className="text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10">{slot}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
-                    <TableCell className="font-medium text-center text-[13px] p-2">{date}</TableCell>
+                    <TableCell className="font-normal text-center text-[13px] p-2">{date}</TableCell>
                     {timeSlots.map(slot => {
                       const number = times[slot as keyof typeof times] || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className="text-center text-[13px] p-2">
-                           <span className={`transition-all duration-300 font-bold ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
+                        <TableCell key={slot} className="text-center text-[13px] p-2 font-normal">
+                           <span className={`transition-all duration-300 ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
                         </TableCell>
@@ -152,3 +152,5 @@ export default function LastNumberFinderPage() {
     </div>
   );
 }
+
+    
