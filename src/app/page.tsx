@@ -1,12 +1,17 @@
-import { Target, Search, DollarSign, Grid, Share2, Combine } from "lucide-react";
+import { Search, DollarSign, Grid, Share2 } from "lucide-react";
 import { InfoCard } from "@/components/info-card";
+import Image from "next/image";
 
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
-    <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-orange-500/20">
-      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-orange-500">
-        <Target className="h-10 w-10 text-white" />
-      </div>
+    <div className="mb-4">
+      <Image
+        src="/logo.png"
+        alt="Last Digit Logo"
+        width={96}
+        height={96}
+        className="rounded-full"
+      />
     </div>
     <h1 className="text-4xl font-bold tracking-wider text-white">
       LAST DIGIT
