@@ -27,7 +27,7 @@ const NumberPatternPage = () => {
             <CircularPattern />
         </div>
         
-        <div className="w-full max-w-md space-y-1">
+        <div className="w-full max-w-md space-y-4">
             <Link href="/last-number">
               <Card className="bg-white p-4 rounded-lg shadow-md border border-gray-200">
                 <div className="flex items-center">
