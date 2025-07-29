@@ -1,115 +1,64 @@
-import { Award, BarChart3, Combine, Lightbulb, Sparkles, Target } from "lucide-react";
-import { FeatureCard } from "@/components/feature-card";
-import { LuckyNumberGenerator } from "@/components/lucky-number-generator";
-import { PatternAnalysis } from "@/components/pattern-analysis";
-import { ShareButton } from "@/components/share-button";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
+import { Target, Search, DollarSign, Grid, Share2, Combine } from "lucide-react";
+import { InfoCard } from "@/components/info-card";
 
 const Header = () => (
-  <header className="sticky top-0 z-10 flex items-center justify-between border-b bg-background/80 px-4 py-2 backdrop-blur-sm md:px-8">
-    <div className="flex items-center gap-2">
-      <Sparkles className="h-7 w-7 text-primary" />
-      <h1 className="font-headline text-2xl font-bold text-foreground">
-        Lucky Sevens
-      </h1>
-    </div>
-    <ShareButton />
-  </header>
-);
-
-const ResultDisplayCard = () => (
-  <FeatureCard
-    icon={Award}
-    title="Today's Result"
-    description="The last digit of today's 1st prize."
-    className="bg-gradient-to-br from-primary/20 to-card"
-  >
-    <div className="flex items-center justify-center">
-      <div className="flex h-32 w-32 items-center justify-center rounded-full border-8 border-primary bg-background shadow-inner">
-        <span
-          className="bg-gradient-to-br from-primary to-orange-400 bg-clip-text font-headline text-7xl font-bold text-transparent"
-        >
-          7
-        </span>
+  <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
+    <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-orange-500/20">
+      <div className="flex h-20 w-20 items-center justify-center rounded-full bg-orange-500">
+        <Target className="h-10 w-10 text-white" />
       </div>
     </div>
-  </FeatureCard>
-);
-
-const JodiFinderCard = () => (
-  <FeatureCard
-    icon={Combine}
-    title="Jodi Number Finder"
-    description="Find 1st prize last Jodi number."
-  >
-    <form className="flex space-x-2">
-      <Input type="number" placeholder="Enter Jodi (e.g., 42)" />
-      <Button type="submit" className="active:scale-95">Find</Button>
-    </form>
-  </FeatureCard>
-);
-
-const LastNumberFinderCard = () => (
-  <FeatureCard
-    icon={Target}
-    title="Last Number Finder"
-    description="Find last number of 1st prize."
-  >
-    <form className="flex space-x-2">
-      <Input type="number" placeholder="Enter last digit (e.g., 7)" />
-      <Button type="submit" className="active:scale-95">Find</Button>
-    </form>
-  </FeatureCard>
-);
-
-const CombinationToolCard = () => (
-  <FeatureCard
-    icon={Lightbulb}
-    title="Number Combination Tool"
-    description="Get suggestions for number combinations."
-  >
-    <div className="text-center">
-      <p className="mb-4 text-sm text-muted-foreground">Select criteria to get suggestions.</p>
-      <Button className="active:scale-95">Suggest Combinations</Button>
-    </div>
-  </FeatureCard>
+    <h1 className="text-4xl font-bold tracking-wider text-white">
+      LAST DIGIT
+    </h1>
+    <p className="text-lg text-white/80">Lottery Result Last Digit</p>
+  </header>
 );
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen w-full flex-col">
+    <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c]">
       <Header />
-      <main className="flex-1 p-4 md:p-6 lg:p-8">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-          <FeatureCard
-            icon={Sparkles}
-            title="Lucky Number Generator"
-            description="Let AI generate your personal lucky numbers."
-            className="md:col-span-2 lg:col-span-2"
-            cardContentClassName="pt-6"
-          >
-            <LuckyNumberGenerator />
-          </FeatureCard>
-          
-          <ResultDisplayCard />
-
-          <FeatureCard
-            icon={BarChart3}
-            title="Number Pattern Analysis"
-            description="Potential patterns in historical numbers."
-            className="md:col-span-2 lg:col-span-3"
-          >
-            <PatternAnalysis />
-          </FeatureCard>
-
-          <JodiFinderCard />
-          <LastNumberFinderCard />
-          <CombinationToolCard />
+      <main className="flex-1 px-4 py-2 sm:px-6">
+        <div className="mx-auto max-w-md space-y-4">
+          <div className="grid grid-cols-2 gap-4">
+            <InfoCard
+              icon={Search}
+              title="First Prize Last Jodi Number"
+              iconColor="text-pink-500"
+            />
+            <InfoCard
+              icon={Search}
+              title="First Prize Last Number"
+              iconColor="text-cyan-400"
+            />
+          </div>
+          <InfoCard
+            icon={DollarSign}
+            title="Lucky Number Search"
+            iconColor="text-orange-500"
+          />
+          <div className="grid grid-cols-2 gap-4">
+            <InfoCard
+              icon={Grid}
+              title="Number Pattern"
+              iconColor="text-teal-400"
+            />
+            <InfoCard
+              icon={Grid}
+              title="Number Combination"
+              iconColor="text-purple-500"
+            />
+          </div>
+          <InfoCard
+            icon={Share2}
+            title="Share This App"
+            iconColor="text-indigo-500"
+          />
         </div>
       </main>
-      <footer className="py-4 text-center text-sm text-muted-foreground">
-        © {new Date().getFullYear()} Lucky Sevens. All rights reserved.
+      <footer className="py-6 text-center text-sm text-white/60">
+        © {new Date().getFullYear()} Last Digit. All rights reserved.
       </footer>
     </div>
   );
