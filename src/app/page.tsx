@@ -57,9 +57,7 @@ export default function Home() {
           />
         </div>
       </main>
-      <footer className="py-6 text-center text-sm text-white/60">
-        © {new Date().getFullYear()} Last Digit. All rights reserved.
-      </footer>
+      <footer className="py-6 text-center text-sm text-white/60" />
     </div>
   );
 }
