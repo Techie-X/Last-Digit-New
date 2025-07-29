@@ -41,7 +41,7 @@ const jodiData = [
 ];
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
-const ITEMS_PER_PAGE = 10;
+const ITEMS_PER_PAGE = 15;
 
 export default function JodiFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -152,5 +152,3 @@ export default function JodiFinderPage() {
     </div>
   );
 }
-
-    
