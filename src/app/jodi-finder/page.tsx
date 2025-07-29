@@ -40,8 +40,8 @@ export default function JodiFinderPage() {
   );
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c] text-white">
-      <header className="flex items-center justify-between p-4 sticky top-0 z-10 bg-[#2a3a7c]/80 backdrop-blur-sm">
+    <div className="flex min-h-screen w-full flex-col bg-white text-black">
+      <header className="flex items-center justify-between p-4 sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b">
         <Button asChild variant="ghost" className="h-10 w-10 p-0">
           <Link href="/">
             <ArrowLeft className="h-6 w-6" />
@@ -56,21 +56,21 @@ export default function JodiFinderPage() {
       <main className="flex-1 p-4">
         <div className="mx-auto max-w-2xl">
           <div className="relative mb-6">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-400" />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
             <Input
               type="text"
               placeholder="Search here"
               value={searchQuery}
               onChange={handleSearchChange}
-              className="w-full rounded-full bg-white/10 border-white/20 pl-10 pr-4 py-2 text-white placeholder:text-gray-300 focus:ring-orange-500"
+              className="w-full rounded-full bg-gray-100 border-gray-300 pl-10 pr-4 py-2 text-black placeholder:text-gray-500 focus:ring-orange-500"
               maxLength={2}
             />
           </div>
 
-          <Card className="bg-white/5 border-none">
+          <Card className="bg-white border">
             <Table>
               <TableHeader>
-                <TableRow className="border-b-white/20 hover:bg-transparent">
+                <TableRow className="border-b-gray-200 hover:bg-transparent">
                   <TableHead className="w-[100px] text-white font-bold bg-orange-600 text-center rounded-tl-lg">Date</TableHead>
                   {timeSlots.map((slot, index) => (
                     <TableHead key={slot} className={`text-white font-bold bg-orange-600 text-center ${index === timeSlots.length - 1 ? 'rounded-tr-lg' : ''}`}>{slot}</TableHead>
@@ -79,14 +79,14 @@ export default function JodiFinderPage() {
               </TableHeader>
               <TableBody>
                 {jodiData.map(({ date, times }) => (
-                  <TableRow key={date} className="border-b-white/20 hover:bg-white/10">
+                  <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
                     <TableCell className="font-medium text-center">{date}</TableCell>
                     {timeSlots.map(slot => {
                       const number = times[slot as keyof typeof times] || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
                         <TableCell key={slot} className="text-center">
-                           <span className={`transition-all duration-300 font-bold text-lg ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : ''}`}>
+                           <span className={`transition-all duration-300 font-bold text-lg ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
                         </TableCell>
@@ -99,7 +99,7 @@ export default function JodiFinderPage() {
           </Card>
           
           {searchQuery && !hasMatches && (
-            <p className="text-center text-gray-300 mt-6">No results found for "{searchQuery}"</p>
+            <p className="text-center text-gray-500 mt-6">No results found for "{searchQuery}"</p>
           )}
         </div>
       </main>
