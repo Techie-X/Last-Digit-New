@@ -1,19 +1,8 @@
 import { Search, DollarSign, Grid, Share2 } from "lucide-react";
 import { InfoCard } from "@/components/info-card";
-import Image from "next/image";
 
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
-    <div className="mb-4">
-      <Image
-        src="/logo.png"
-        alt="Last Digit Logo"
-        width={96}
-        height={96}
-        className="rounded-full"
-        priority
-      />
-    </div>
     <h1 className="text-4xl font-bold tracking-wider text-white">
       LAST DIGIT
     </h1>
