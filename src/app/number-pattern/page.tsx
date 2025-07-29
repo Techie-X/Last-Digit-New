@@ -22,31 +22,31 @@ const NumberPatternPage = () => {
         <div className="w-10" />
       </header>
 
-      <main className="flex-1 flex flex-col items-center justify-center p-4">
-        <div className="w-full max-w-md">
+      <main className="flex-1 flex flex-col items-center justify-start p-4">
+        <div className="w-full max-w-md my-4">
             <CircularPattern />
         </div>
       </main>
 
-      <footer className="p-4 bg-white rounded-t-3xl shadow-[0_-10px_30px_-15px_rgba(0,0,0,0.1)]">
+      <footer className="p-4 bg-gray-200">
         <div className="mx-auto max-w-md space-y-4">
           <Link href="/jodi-finder" passHref>
-             <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
-                <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-4">
-                      <List className="h-6 w-6 text-purple-600" />
+             <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
+                <div className="flex items-center p-4 bg-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-600 mr-4">
+                      <List className="h-6 w-6 text-white" />
                     </div>
-                    <span className="font-semibold text-black">Show First Prize Last Number Full List</span>
+                    <span className="font-semibold text-black text-sm">Show First Prize Last Number Full List</span>
                 </div>
              </Card>
           </Link>
           <Link href="/lucky-number-search" passHref>
-            <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors">
-                <div className="flex items-center p-4 rounded-lg shadow-md bg-white">
-                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-100 mr-4">
-                      <Youtube className="h-6 w-6 text-red-600" />
+            <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
+                <div className="flex items-center p-4 bg-white">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-red-600 mr-4">
+                      <Youtube className="h-6 w-6 text-white" />
                     </div>
-                    <span className="font-normal text-black">View this ad to know the Lucky Number</span>
+                    <span className="font-normal text-black text-sm">View this ad to know the Lucky Number</span>
                 </div>
             </Card>
           </Link>
