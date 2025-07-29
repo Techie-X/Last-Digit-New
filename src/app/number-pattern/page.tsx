@@ -23,11 +23,11 @@ const NumberPatternPage = () => {
       </header>
 
       <main className="flex-1 flex flex-col items-center justify-start p-4">
-        <div className="w-full max-w-md my-6">
+        <div className="w-full max-w-md my-10">
             <CircularPattern />
         </div>
         
-        <div className="w-full max-w-md space-y-4">
+        <div className="w-full max-w-md space-y-4 mt-52">
           <Link href="/jodi-finder" passHref>
              <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
                 <div className="flex items-center p-4 bg-white">
