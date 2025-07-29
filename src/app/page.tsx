@@ -11,6 +11,7 @@ const Header = () => (
         width={96}
         height={96}
         className="rounded-full"
+        priority
       />
     </div>
     <h1 className="text-4xl font-bold tracking-wider text-white">
