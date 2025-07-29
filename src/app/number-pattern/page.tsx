@@ -27,7 +27,7 @@ const NumberPatternPage = () => {
             <CircularPattern />
         </div>
         
-        <div className="w-full max-w-md space-y-4 mt-52">
+        <div className="w-full max-w-md space-y-4 mt-32">
           <Link href="/jodi-finder" passHref>
              <Card asChild className="cursor-pointer hover:bg-gray-50 transition-colors rounded-lg shadow-md">
                 <div className="flex items-center p-4 bg-white">
