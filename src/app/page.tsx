@@ -7,7 +7,7 @@ import { InfoCard } from "@/components/info-card";
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
     <div className="mb-4">
-    <svg
+      <svg
         width="80"
         height="80"
         viewBox="0 0 100 100"
@@ -45,11 +45,13 @@ export default function Home() {
                 iconBgColor="bg-pink-500"
               />
             </Link>
-            <InfoCard
-              icon={Search}
-              title="First Prize Last Number"
-              iconBgColor="bg-cyan-400"
-            />
+            <Link href="/last-number">
+              <InfoCard
+                icon={Search}
+                title="First Prize Last Number"
+                iconBgColor="bg-cyan-400"
+              />
+            </Link>
           </div>
           <InfoCard
             icon={DollarSign}
