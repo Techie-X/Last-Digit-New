@@ -1,14 +1,11 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
-import { doc, setDoc, getDoc } from 'firebase/firestore';
-import { useFirestore } from '@/hooks/use-firestore';
+import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast"
-import { format, parse } from 'date-fns';
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
 
@@ -21,53 +18,19 @@ type DailyData = {
   [key: string]: TimeSlotData;
 };
 
-export default function AdminPage() {
-  const [selectedDate, setSelectedDate] = useState(format(new Date(), 'yyyy-MM-dd'));
-  const [data, setData] = useState<DailyData>({});
-  const [loading, setLoading] = useState(true);
-  const { toast } = useToast();
-  const db = useFirestore();
+const getInitialData = (): DailyData => {
+    const initialData: DailyData = {};
+    timeSlots.forEach(slot => {
+        initialData[slot] = { jodi: '', lastNumber: '' };
+    });
+    return initialData;
+};
 
-  useEffect(() => {
-    const fetchDataForDate = async (dateStr: string) => {
-      if (!db) return;
-      setLoading(true);
-      const date = parse(dateStr, 'yyyy-MM-dd', new Date());
-      const docId = format(date, 'dd-MM-yy');
-      const docRef = doc(db, 'jodiData', docId);
-      
-      try {
-        const docSnap = await getDoc(docRef);
-        if (docSnap.exists()) {
-          const fetchedData = docSnap.data().times;
-          const formattedData: DailyData = {};
-          timeSlots.forEach(slot => {
-              formattedData[slot] = { 
-                  jodi: fetchedData[slot]?.jodi || '', 
-                  lastNumber: fetchedData[slot]?.lastNumber || '' 
-              };
-          });
-          setData(formattedData);
-        } else {
-          const emptyData: DailyData = {};
-          timeSlots.forEach(slot => {
-              emptyData[slot] = { jodi: '', lastNumber: '' };
-          });
-          setData(emptyData);
-        }
-      } catch (error) {
-        console.error("Error fetching data: ", error);
-        toast({
-          title: "Error",
-          description: "Failed to fetch data. Please try again.",
-          variant: "destructive",
-        })
-      }
-      setLoading(false);
-    };
-    
-    fetchDataForDate(selectedDate);
-  }, [selectedDate, toast, db]);
+
+export default function AdminPage() {
+  const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
+  const [data, setData] = useState<DailyData>(getInitialData());
+  const { toast } = useToast();
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedDate(e.target.value);
@@ -88,43 +51,12 @@ export default function AdminPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db) {
-        toast({
-            title: "Error",
-            description: "Database connection not available.",
-            variant: "destructive",
-        });
-        return;
-    }
-    setLoading(true);
-
-    const date = parse(selectedDate, 'yyyy-MM-dd', new Date());
-    const docId = format(date, 'dd-MM-yy');
-    const docRef = doc(db, 'jodiData', docId);
-
-    const dataToSave: { [key: string]: TimeSlotData } = {};
-    Object.entries(data).forEach(([time, values]) => {
-      dataToSave[time] = {
-        jodi: values.jodi || '',
-        lastNumber: values.lastNumber || ''
-      };
-    });
-
-    try {
-      await setDoc(docRef, { times: dataToSave }, { merge: true });
-      toast({
-        title: "Success",
-        description: `Data for ${docId} has been saved successfully.`,
-      })
-    } catch (error) {
-      console.error("Error writing document: ", error);
-      toast({
-        title: "Error",
-        description: "Failed to save data. Please try again.",
+    // Database connection is removed. This button will not save data.
+    toast({
+        title: "Database Disconnected",
+        description: "The admin panel is not connected to a database. Data will not be saved.",
         variant: "destructive",
-      })
-    }
-    setLoading(false);
+      });
   };
 
   return (
@@ -153,9 +85,6 @@ export default function AdminPage() {
                   />
                 </div>
                 
-                {loading ? (
-                    <div className="text-center p-8">Loading data...</div>
-                ) : (
                 <div className="space-y-6">
                   {timeSlots.map(time => (
                     <div key={time} className="p-4 border rounded-lg">
@@ -187,11 +116,10 @@ export default function AdminPage() {
                     </div>
                   ))}
                 </div>
-                )}
 
                 <div className="mt-8 flex justify-end">
-                  <Button type="submit" disabled={loading || !db} className="bg-orange-500 hover:bg-orange-600">
-                    {loading ? 'Saving...' : 'Save Changes'}
+                  <Button type="submit" className="bg-orange-500 hover:bg-orange-600">
+                    Save Changes (Disconnected)
                   </Button>
                 </div>
               </form>
