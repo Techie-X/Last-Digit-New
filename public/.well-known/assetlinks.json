@@ -2,8 +2,7 @@
   "relation": ["delegate_permission/common.handle_all_urls"],
   "target": {
     "namespace": "android_app",
-    "package_name": "REPLACE_WITH_YOUR_PACKAGE_NAME",
-    "sha256_cert_fingerprints":
-    ["REPLACE_WITH_YOUR_SHA256_CERT_FINGERPRINT"]
+    "package_name": "app.netlify.lucky_sevens_imqul.twa",
+    "sha256_cert_fingerprints": ["23:B9:A8:91:5B:C9:42:04:84:65:29:41:A4:53:5A:63:1A:E5:A9:6D:DB:C1:21:5C:78:E8:4A:9C:2B:A3:34:3E"]
   }
 }
