@@ -1,7 +1,7 @@
 
 // Import the functions you need from the SDKs you need
-import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
-import { getFirestore, initializeFirestore, memoryLocalCache, Firestore } from "firebase/firestore";
+import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
+import { getFirestore, initializeFirestore, memoryLocalCache, type Firestore } from "firebase/firestore";
 
 // Your web app's Firebase configuration
 const firebaseConfig = {
@@ -15,23 +15,26 @@ const firebaseConfig = {
 };
 
 let app: FirebaseApp;
-let db: Firestore;
+let db: Firestore | null = null;
 
 function initializeServices() {
-    const isConfigured = getApps().length > 0;
-    if (!isConfigured) {
+    if (getApps().length === 0) {
         app = initializeApp(firebaseConfig);
     } else {
         app = getApp();
     }
-    db = initializeFirestore(app, {
-        localCache: memoryLocalCache(),
-    });
+    
+    // Check if db is already initialized
+    if (!db) {
+        db = initializeFirestore(app, {
+            localCache: memoryLocalCache(),
+        });
+    }
 }
 
 // This function will be called from client components to ensure
 // Firebase is only initialized on the client-side.
-export function getDb() {
+export function getDb(): Firestore | null {
     if (typeof window !== 'undefined') {
         if (!db) {
             initializeServices();
