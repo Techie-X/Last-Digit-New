@@ -28,6 +28,7 @@ export function getDb(): Firestore {
         app = getApp();
     }
     
+    // Use initializeFirestore for more control, especially with caching
     db = initializeFirestore(app, {
         localCache: memoryLocalCache(),
     });
