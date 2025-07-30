@@ -18,7 +18,7 @@ import {
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { collection, getDocs, query, limit } from 'firebase/firestore';
-import { parse } from 'date-fns';
+import { parse, compareDesc } from 'date-fns';
 
 type TimeData = {
     jodi: string;
@@ -45,7 +45,6 @@ export default function LastNumberFinderPage() {
   useEffect(() => {
     const fetchData = async () => {
         if (!db) {
-            // Firestore instance is not yet available.
             return;
         }
         setLoading(true);
@@ -63,8 +62,9 @@ export default function LastNumberFinderPage() {
                 try {
                   const dateA = parse(a.date, 'dd-MM-yy', new Date());
                   const dateB = parse(b.date, 'dd-MM-yy', new Date());
-                  return dateB.getTime() - dateA.getTime();
+                  return compareDesc(dateA, dateB);
                 } catch(e) {
+                  console.error("Error parsing date for sorting:", e);
                   return 0;
                 }
             });

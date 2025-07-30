@@ -17,8 +17,8 @@ import {
 } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { collection, getDocs, query, limit } from 'firebase/firestore';
-import { parse } from 'date-fns';
+import { collection, getDocs, query, limit, orderBy } from 'firebase/firestore';
+import { parse, compareDesc } from 'date-fns';
 
 type TimeData = {
     jodi: string;
@@ -45,13 +45,13 @@ export default function JodiFinderPage() {
   useEffect(() => {
     const fetchData = async () => {
         if (!db) {
-            console.log("Firestore not initialized yet");
-            // We will retry once db is available, due to dependency array
             return;
         }
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
+            // Firestore doesn't support ordering by document ID in a date format like 'dd-MM-yy' well.
+            // We fetch and sort on the client. For larger datasets, a timestamp field would be better.
             const q = query(jodiCollectionRef, limit(90));
             const querySnapshot = await getDocs(q);
 
@@ -64,8 +64,9 @@ export default function JodiFinderPage() {
                 try {
                     const dateA = parse(a.date, 'dd-MM-yy', new Date());
                     const dateB = parse(b.date, 'dd-MM-yy', new Date());
-                    return dateB.getTime() - dateA.getTime();
+                    return compareDesc(dateA, dateB);
                 } catch (e) {
+                    console.error("Error parsing date for sorting:", e);
                     return 0; // Don't sort if dates are invalid
                 }
             });

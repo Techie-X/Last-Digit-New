@@ -1,11 +1,14 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { useToast } from "@/hooks/use-toast"
+import { useToast } from "@/hooks/use-toast";
+import { useFirestore } from '@/hooks/use-firestore';
+import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { format, parseISO } from 'date-fns';
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
 
@@ -30,7 +33,47 @@ const getInitialData = (): DailyData => {
 export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [data, setData] = useState<DailyData>(getInitialData());
+  const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const db = useFirestore();
+
+  useEffect(() => {
+    if (!db || !selectedDate) return;
+
+    const fetchDataForDate = async () => {
+        setLoading(true);
+        const docId = format(parseISO(selectedDate), 'dd-MM-yy');
+        try {
+            const docRef = doc(db, 'jodiData', docId);
+            const docSnap = await getDoc(docRef);
+
+            if (docSnap.exists()) {
+                const fetchedTimes = docSnap.data().times || {};
+                const initialData = getInitialData();
+                 // Merge fetched data with initial structure to ensure all time slots are present
+                for (const slot of timeSlots) {
+                    if (fetchedTimes[slot]) {
+                        initialData[slot] = fetchedTimes[slot];
+                    }
+                }
+                setData(initialData);
+            } else {
+                setData(getInitialData());
+            }
+        } catch (error) {
+            console.error("Error fetching data: ", error);
+            toast({
+                title: "Error",
+                description: "Failed to fetch data from the database.",
+                variant: "destructive",
+            });
+        }
+        setLoading(false);
+    };
+
+    fetchDataForDate();
+  }, [selectedDate, db, toast]);
+
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedDate(e.target.value);
@@ -51,12 +94,34 @@ export default function AdminPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // Database connection is removed. This button will not save data.
-    toast({
-        title: "Database Disconnected",
-        description: "The admin panel is not connected to a database. Data will not be saved.",
-        variant: "destructive",
-      });
+    if (!db) {
+        toast({
+            title: "Database Error",
+            description: "Not connected to the database.",
+            variant: "destructive",
+          });
+        return;
+    }
+    
+    setLoading(true);
+    const docId = format(parseISO(selectedDate), 'dd-MM-yy');
+    
+    try {
+        const docRef = doc(db, 'jodiData', docId);
+        await setDoc(docRef, { times: data });
+        toast({
+            title: "Success",
+            description: `Data for ${docId} has been saved.`,
+        });
+    } catch (error) {
+        console.error("Error saving data: ", error);
+        toast({
+            title: "Error",
+            description: "Failed to save data to the database.",
+            variant: "destructive",
+        });
+    }
+    setLoading(false);
   };
 
   return (
@@ -82,6 +147,7 @@ export default function AdminPage() {
                     value={selectedDate} 
                     onChange={handleDateChange} 
                     className="w-full max-w-xs" 
+                    disabled={loading}
                   />
                 </div>
                 
@@ -99,6 +165,7 @@ export default function AdminPage() {
                             onChange={(e) => handleInputChange(time, 'jodi', e.target.value)}
                             maxLength={2}
                             className="mt-1 block w-full"
+                            disabled={loading}
                           />
                         </div>
                         <div>
@@ -110,6 +177,7 @@ export default function AdminPage() {
                             onChange={(e) => handleInputChange(time, 'lastNumber', e.target.value)}
                             maxLength={1}
                             className="mt-1 block w-full"
+                            disabled={loading}
                           />
                         </div>
                       </div>
@@ -118,8 +186,8 @@ export default function AdminPage() {
                 </div>
 
                 <div className="mt-8 flex justify-end">
-                  <Button type="submit" className="bg-orange-500 hover:bg-orange-600">
-                    Save Changes (Disconnected)
+                  <Button type="submit" className="bg-orange-500 hover:bg-orange-600" disabled={loading}>
+                    {loading ? 'Saving...' : 'Save Changes'}
                   </Button>
                 </div>
               </form>
