@@ -40,17 +40,17 @@ export default function LuckyNumberPage() {
 
             <main className="flex-1 p-4 flex flex-col items-center justify-center">
                 <div className="w-full max-w-md text-center">
-                    <h2 className="text-xl font-semibold mb-6">First Prize Last Digit</h2>
+                    <h2 className="text-sm font-semibold mb-6">First Prize Last Digit</h2>
                     
                     <div className="grid grid-cols-4 gap-4 mb-8">
                         {luckyNumbers.map((num, index) => (
                             <div key={index} className="bg-gray-200 p-4 rounded-lg shadow-sm flex items-center justify-center">
-                                <span className="text-lg font-bold">{labels[index]} {num}</span>
+                                <span className="text-sm font-bold">{labels[index]} {num}</span>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-purple-600 font-medium">
+                    <p className="text-sm text-purple-600 font-medium">
                         Caution: This is our guess, play with your own risk!
                     </p>
                 </div>
