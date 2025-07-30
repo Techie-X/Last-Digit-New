@@ -33,7 +33,7 @@ export default function LuckyNumberPage() {
                     </Link>
                 </Button>
                 <h1 className="text-lg md:text-xl font-bold text-center truncate px-2">
-                    First Prize Last Digit
+                    Lucky Number
                 </h1>
                 <div className="w-10" />
             </header>
