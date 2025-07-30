@@ -4,6 +4,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Search } from 'lucide-react';
+import { useFirestore } from '@/hooks/use-firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -16,8 +17,7 @@ import {
 } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { getDb } from '@/lib/firebase';
-import { collection, getDocs, query, limit, type Firestore } from 'firebase/firestore';
+import { collection, getDocs, query, limit } from 'firebase/firestore';
 import { parse } from 'date-fns';
 
 type TimeData = {
@@ -40,13 +40,13 @@ export default function JodiFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [jodiData, setJodiData] = useState<RowData[]>([]);
   const [loading, setLoading] = useState(true);
+  const db = useFirestore();
 
   useEffect(() => {
     const fetchData = async () => {
-        const db = getDb();
         if (!db) {
-            console.error("Firestore not initialized");
-            setLoading(false);
+            console.log("Firestore not initialized yet");
+            // We will retry once db is available, due to dependency array
             return;
         }
         setLoading(true);
@@ -61,9 +61,13 @@ export default function JodiFinderPage() {
             });
             
             const sortedData = data.sort((a, b) => {
-                const dateA = parse(a.date, 'dd-MM-yy', new Date());
-                const dateB = parse(b.date, 'dd-MM-yy', new Date());
-                return dateB.getTime() - dateA.getTime();
+                try {
+                    const dateA = parse(a.date, 'dd-MM-yy', new Date());
+                    const dateB = parse(b.date, 'dd-MM-yy', new Date());
+                    return dateB.getTime() - dateA.getTime();
+                } catch (e) {
+                    return 0; // Don't sort if dates are invalid
+                }
             });
 
             setJodiData(sortedData);
@@ -74,7 +78,7 @@ export default function JodiFinderPage() {
     };
 
     fetchData();
-  }, []);
+  }, [db]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
