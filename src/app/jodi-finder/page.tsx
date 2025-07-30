@@ -17,8 +17,8 @@ import {
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { db } from '@/lib/firebase';
-import { collection, getDocs, orderBy, query, limit } from 'firebase/firestore';
-import { format, parse } from 'date-fns';
+import { collection, getDocs, query, limit } from 'firebase/firestore';
+import { parse } from 'date-fns';
 
 type TimeData = {
     jodi: string;
@@ -46,10 +46,6 @@ export default function JodiFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            // We need to sort by a field that represents the date correctly for ordering.
-            // Since Firestore sorts strings character by character, 'dd-MM-yy' is not ideal.
-            // A 'YYYY-MM-DD' format or a timestamp is better for sorting.
-            // For now, we will fetch and sort on the client as a workaround.
             const q = query(jodiCollectionRef, limit(90));
             const querySnapshot = await getDocs(q);
 
@@ -58,7 +54,6 @@ export default function JodiFinderPage() {
                 data.push({ date: doc.id, times: doc.data().times });
             });
             
-            // Sort data by date on the client side
             const sortedData = data.sort((a, b) => {
                 const dateA = parse(a.date, 'dd-MM-yy', new Date());
                 const dateB = parse(b.date, 'dd-MM-yy', new Date());
@@ -118,9 +113,9 @@ export default function JodiFinderPage() {
                 <Table>
                   <TableHeader>
                     <TableRow className="border-b-gray-200 hover:bg-transparent">
-                      <TableHead className="w-[80px] text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10 sticky top-0">Date</TableHead>
+                      <TableHead className="w-[100px] text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10 sticky top-0">Date</TableHead>
                       {timeSlots.map((slot) => (
-                        <TableHead key={slot} className="w-[50px] text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10 sticky top-0">{slot}</TableHead>
+                        <TableHead key={slot} className="w-[60px] text-white font-semibold bg-orange-600 text-center text-[13px] p-1 h-10 sticky top-0">{slot}</TableHead>
                       ))}
                     </TableRow>
                   </TableHeader>
