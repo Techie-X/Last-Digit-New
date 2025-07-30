@@ -62,17 +62,19 @@ export default function Home() {
             />
           </Link>
           <div className="grid grid-cols-2 gap-4">
-            <Link href="/number-pattern">
+            <Link href="/number-pattern" className="flex">
               <InfoCard
                 icon={BarChart}
                 title="Number Pattern"
                 iconBgColor="bg-teal-400"
+                className="flex-1"
               />
             </Link>
             <InfoCard
               icon={Grid}
               title="Number Combination"
               iconBgColor="bg-purple-500"
+              className="flex-1"
             />
           </div>
           <InfoCard
