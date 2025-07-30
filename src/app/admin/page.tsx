@@ -1,13 +1,13 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore } from '@/hooks/use-firestore';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore';
 import { format, parseISO } from 'date-fns';
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
@@ -37,42 +37,42 @@ export default function AdminPage() {
   const { toast } = useToast();
   const db = useFirestore();
 
+  const fetchDataForDate = useCallback(async (db: Firestore, date: string) => {
+      setLoading(true);
+      const docId = format(parseISO(date), 'dd-MM-yy');
+      try {
+          const docRef = doc(db, 'jodiData', docId);
+          const docSnap = await getDoc(docRef);
+
+          if (docSnap.exists()) {
+              const fetchedTimes = docSnap.data().times || {};
+              const initialData = getInitialData();
+               // Merge fetched data with initial structure to ensure all time slots are present
+              for (const slot of timeSlots) {
+                  if (fetchedTimes[slot]) {
+                      initialData[slot] = fetchedTimes[slot];
+                  }
+              }
+              setData(initialData);
+          } else {
+              setData(getInitialData());
+          }
+      } catch (error) {
+          console.error("Error fetching data: ", error);
+          toast({
+              title: "Error",
+              description: "Failed to fetch data from the database.",
+              variant: "destructive",
+          });
+      }
+      setLoading(false);
+  }, [toast]);
+
   useEffect(() => {
-    if (!db || !selectedDate) return;
-
-    const fetchDataForDate = async () => {
-        setLoading(true);
-        const docId = format(parseISO(selectedDate), 'dd-MM-yy');
-        try {
-            const docRef = doc(db, 'jodiData', docId);
-            const docSnap = await getDoc(docRef);
-
-            if (docSnap.exists()) {
-                const fetchedTimes = docSnap.data().times || {};
-                const initialData = getInitialData();
-                 // Merge fetched data with initial structure to ensure all time slots are present
-                for (const slot of timeSlots) {
-                    if (fetchedTimes[slot]) {
-                        initialData[slot] = fetchedTimes[slot];
-                    }
-                }
-                setData(initialData);
-            } else {
-                setData(getInitialData());
-            }
-        } catch (error) {
-            console.error("Error fetching data: ", error);
-            toast({
-                title: "Error",
-                description: "Failed to fetch data from the database.",
-                variant: "destructive",
-            });
-        }
-        setLoading(false);
-    };
-
-    fetchDataForDate();
-  }, [selectedDate, db, toast]);
+    if (db && selectedDate) {
+        fetchDataForDate(db, selectedDate);
+    }
+  }, [selectedDate, db, fetchDataForDate]);
 
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
