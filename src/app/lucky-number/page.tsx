@@ -40,7 +40,7 @@ export default function LuckyNumberPage() {
 
             <main className="flex-1 p-4 flex flex-col items-center justify-center">
                 <div className="w-full max-w-md text-center">
-                    <h2 className="text-2xl font-semibold mb-6">Lucky Number</h2>
+                    <h2 className="text-2xl font-semibold mb-6">First Prize Last Digit</h2>
                     
                     <div className="grid grid-cols-4 gap-4 mb-8">
                         {luckyNumbers.map((num, index) => (
