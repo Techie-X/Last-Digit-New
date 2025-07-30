@@ -109,7 +109,7 @@ export default function AdminPage() {
         const docRef = doc(db, 'jodiData', docId);
         await setDoc(docRef, { 
             times: data,
-            createdAt: serverTimestamp() // Add a timestamp for ordering
+            createdAt: serverTimestamp()
         }, { merge: true });
 
         toast({
@@ -158,7 +158,7 @@ export default function AdminPage() {
                     id="date-picker"
                     value={selectedDate} 
                     onChange={handleDateChange} 
-                    className="w-full max-w-xs" 
+                    className="w-full max-w-xs bg-white text-black" 
                     disabled={loading}
                   />
                 </div>
@@ -179,7 +179,7 @@ export default function AdminPage() {
                             value={data[time]?.jodi || ''}
                             onChange={(e) => handleInputChange(time, 'jodi', e.target.value)}
                             maxLength={2}
-                            className="mt-1 block w-full"
+                            className="mt-1 block w-full bg-white text-black"
                             disabled={loading}
                           />
                         </div>
@@ -191,7 +191,7 @@ export default function AdminPage() {
                             value={data[time]?.lastNumber || ''}
                             onChange={(e) => handleInputChange(time, 'lastNumber', e.target.value)}
                             maxLength={1}
-                            className="mt-1 block w-full"
+                            className="mt-1 block w-full bg-white text-black"
                             disabled={loading}
                           />
                         </div>
