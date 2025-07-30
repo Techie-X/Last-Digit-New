@@ -58,13 +58,13 @@ export default function LuckyNumberPage() {
                     
                     <div className="grid grid-cols-4 gap-4 mb-8">
                         {luckyNumbers.map((num, index) => (
-                            <div key={index} className="bg-gray-200 p-4 rounded-lg shadow-sm flex items-center justify-center">
+                            <div key={index} className="bg-orange-500 text-white p-4 rounded-lg shadow-sm flex items-center justify-center">
                                 <span className="text-sm font-bold">{labels[index]} {num}</span>
                             </div>
                         ))}
                     </div>
 
-                    <p className="text-[13px] text-purple-600 font-normal">
+                    <p className="text-[13px] text-black font-normal">
                         Caution: This is our guess, play with your own risk!
                     </p>
                 </div>
