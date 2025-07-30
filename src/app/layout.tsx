@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'LAST DIGIT',
   description: 'Lottery Result Last Digit',
   manifest: '/manifest.json',
+  icons: {
+    icon: '/icon.png',
+  },
 };
 
 export default function RootLayout({

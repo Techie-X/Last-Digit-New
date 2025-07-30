@@ -1,23 +1,21 @@
 {
-  "name": "LAST DIGIT",
-  "short_name": "LastDigit",
+  "name": "Last Digit",
+  "short_name": "Last Digit",
+  "description": "Lottery Result Last Digit",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#1e2a5c",
   "theme_color": "#2a3a7c",
-  "description": "Lottery Result Last Digit",
   "icons": [
     {
-      "src": "https://placehold.co/192x192.png",
+      "src": "/icon.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     },
     {
-      "src": "https://placehold.co/512x512.png",
+      "src": "/icon.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }
