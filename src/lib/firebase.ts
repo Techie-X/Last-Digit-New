@@ -17,29 +17,23 @@ const firebaseConfig = {
 let app: FirebaseApp;
 let db: Firestore | null = null;
 
-function initializeServices() {
-    if (getApps().length === 0) {
-        app = initializeApp(firebaseConfig);
-    } else {
-        app = getApp();
-    }
-    
-    // Check if db is already initialized
-    if (!db) {
-        db = initializeFirestore(app, {
-            localCache: memoryLocalCache(),
-        });
-    }
-}
-
 // This function will be called from client components to ensure
 // Firebase is only initialized on the client-side.
 export function getDb(): Firestore | null {
     if (typeof window !== 'undefined') {
+        // This code will only run in the browser
         if (!db) {
-            initializeServices();
+            if (getApps().length === 0) {
+                app = initializeApp(firebaseConfig);
+            } else {
+                app = getApp();
+            }
+            db = initializeFirestore(app, {
+                localCache: memoryLocalCache(),
+            });
         }
         return db;
     }
+    // On the server, return null
     return null;
 }
