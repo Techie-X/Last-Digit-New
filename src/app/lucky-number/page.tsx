@@ -7,19 +7,33 @@ import { ArrowLeft } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-const generateRandomNumbers = (count: number, max: number): number[] => {
+// Simple pseudo-random number generator that uses a seed
+const seededRandom = (seed: number) => {
+    const x = Math.sin(seed) * 10000;
+    return x - Math.floor(x);
+};
+
+const generateDailyNumbers = (count: number, max: number): number[] => {
     const numbers: number[] = [];
+    // Create a seed from the current date (year, month, day)
+    const date = new Date();
+    const seed = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+
+    let currentSeed = seed;
     for (let i = 0; i < count; i++) {
-        numbers.push(Math.floor(Math.random() * (max + 1)));
+        // Use the pseudo-random generator
+        const randomValue = seededRandom(currentSeed + i); // Increment seed for different numbers
+        numbers.push(Math.floor(randomValue * (max + 1)));
     }
     return numbers;
 };
+
 
 export default function LuckyNumberPage() {
     const [luckyNumbers, setLuckyNumbers] = useState<number[]>([]);
 
     useEffect(() => {
-        setLuckyNumbers(generateRandomNumbers(4, 9));
+        setLuckyNumbers(generateDailyNumbers(4, 9));
     }, []);
 
     const labels = ['(a)', '(b)', '(c)', '(d)'];
