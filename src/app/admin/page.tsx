@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useFirestore } from '@/hooks/use-firestore';
 import { doc, getDoc, setDoc, serverTimestamp, type Firestore } from 'firebase/firestore';
 import { format, parseISO } from 'date-fns';
+import { withAuth } from '@/components/with-auth';
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
 
@@ -29,7 +30,7 @@ const getInitialData = (): DailyData => {
     return initialData;
 };
 
-export default function AdminPage() {
+function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [data, setData] = useState<DailyData>(getInitialData());
   const [loading, setLoading] = useState(false);
@@ -213,3 +214,5 @@ export default function AdminPage() {
     </div>
   );
 }
+
+export default withAuth(AdminPage);
