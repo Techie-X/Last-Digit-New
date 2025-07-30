@@ -81,11 +81,11 @@ export default function NumberCombinationPage() {
                         placeholder="0-9999"
                         value={inputValue}
                         onChange={handleInputChange}
-                        className="w-24 border-gray-400 text-center"
+                        className="w-24 border-gray-400 text-center bg-white text-black"
                         maxLength={4}
                     />
                 </div>
-                <Button onClick={handleGenerateClick} className="bg-cyan-300 hover:bg-cyan-400 text-black">
+                <Button onClick={handleGenerateClick} className="bg-orange-500 hover:bg-orange-600 text-white">
                     Generate
                 </Button>
             </div>
