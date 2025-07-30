@@ -40,7 +40,12 @@ export default function LastNumberFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [lastNumberData, setLastNumberData] = useState<RowData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isClient, setIsClient] = useState(false);
   const db = useFirestore();
+
+  useEffect(() => {
+    setIsClient(true);
+  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -76,8 +81,10 @@ export default function LastNumberFinderPage() {
         setLoading(false);
     };
 
-    fetchData();
-  }, [db]);
+    if (isClient) {
+      fetchData();
+    }
+  }, [db, isClient]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 1);
@@ -88,6 +95,10 @@ export default function LastNumberFinderPage() {
     Object.values(row.times).some(time => time.lastNumber?.includes(searchQuery) && searchQuery)
   );
   
+  if (!isClient) {
+    return null; // Or a loading skeleton
+  }
+
   return (
     <div className="flex h-screen w-full flex-col bg-white text-black">
       <header className="flex items-center justify-between p-4 sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b">
