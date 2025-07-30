@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster"
 export const metadata: Metadata = {
   title: 'LAST DIGIT',
   description: 'Lottery Result Last Digit',
+  manifest: '/manifest.json',
 };
 
 export default function RootLayout({
