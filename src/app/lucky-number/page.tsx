@@ -50,7 +50,7 @@ export default function LuckyNumberPage() {
                         ))}
                     </div>
 
-                    <p className="text-sm text-purple-600 font-medium">
+                    <p className="text-[13px] text-purple-600 font-normal">
                         Caution: This is our guess, play with your own risk!
                     </p>
                 </div>
