@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Search } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -48,11 +48,15 @@ const generateJodiData = (days: number) => {
   return data;
 };
 
-const jodiData = generateJodiData(90);
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
 
 export default function JodiFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
+  const [jodiData, setJodiData] = useState<any[]>([]);
+
+  useEffect(() => {
+    setJodiData(generateJodiData(90));
+  }, []);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
