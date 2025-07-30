@@ -17,8 +17,7 @@ import {
 } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { collection, getDocs, query, limit } from 'firebase/firestore';
-import { parse, compareDesc } from 'date-fns';
+import { collection, getDocs, query, limit, orderBy } from 'firebase/firestore';
 
 type TimeData = {
     jodi: string;
@@ -50,7 +49,7 @@ export default function LastNumberFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            const q = query(jodiCollectionRef, limit(90));
+            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(90));
             const querySnapshot = await getDocs(q);
 
             const data: RowData[] = [];
@@ -58,18 +57,7 @@ export default function LastNumberFinderPage() {
                 data.push({ date: doc.id, times: doc.data().times });
             });
 
-            const sortedData = data.sort((a, b) => {
-                try {
-                  const dateA = parse(a.date, 'dd-MM-yy', new Date());
-                  const dateB = parse(b.date, 'dd-MM-yy', new Date());
-                  return compareDesc(dateA, dateB);
-                } catch(e) {
-                  console.error("Error parsing date for sorting:", e);
-                  return 0;
-                }
-            });
-
-            setLastNumberData(sortedData);
+            setLastNumberData(data);
         } catch (error) {
             console.error("Error fetching last number data: ", error);
         }
@@ -89,7 +77,7 @@ export default function LastNumberFinderPage() {
   );
   
   if (!db) {
-    return <div className="flex h-screen w-full flex-col items-center justify-center bg-white text-black">Loading...</div>;
+    return <div className="flex h-screen w-full flex-col items-center justify-center bg-white text-black">Connecting to database...</div>;
   }
 
   return (

@@ -7,7 +7,7 @@ import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from "@/hooks/use-toast";
 import { useFirestore } from '@/hooks/use-firestore';
-import { doc, getDoc, setDoc, type Firestore } from 'firebase/firestore';
+import { doc, getDoc, setDoc, serverTimestamp, type Firestore } from 'firebase/firestore';
 import { format, parseISO } from 'date-fns';
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
@@ -29,7 +29,6 @@ const getInitialData = (): DailyData => {
     return initialData;
 };
 
-
 export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [data, setData] = useState<DailyData>(getInitialData());
@@ -47,7 +46,6 @@ export default function AdminPage() {
           if (docSnap.exists()) {
               const fetchedTimes = docSnap.data().times || {};
               const initialData = getInitialData();
-               // Merge fetched data with initial structure to ensure all time slots are present
               for (const slot of timeSlots) {
                   if (fetchedTimes[slot]) {
                       initialData[slot] = fetchedTimes[slot];
@@ -61,11 +59,12 @@ export default function AdminPage() {
           console.error("Error fetching data: ", error);
           toast({
               title: "Error",
-              description: "Failed to fetch data from the database.",
+              description: "Failed to fetch data. Check permissions and network.",
               variant: "destructive",
           });
+      } finally {
+          setLoading(false);
       }
-      setLoading(false);
   }, [toast]);
 
   useEffect(() => {
@@ -108,7 +107,11 @@ export default function AdminPage() {
     
     try {
         const docRef = doc(db, 'jodiData', docId);
-        await setDoc(docRef, { times: data });
+        await setDoc(docRef, { 
+            times: data,
+            createdAt: serverTimestamp() // Add a timestamp for ordering
+        }, { merge: true });
+
         toast({
             title: "Success",
             description: `Data for ${docId} has been saved.`,
@@ -117,17 +120,18 @@ export default function AdminPage() {
         console.error("Error saving data: ", error);
         toast({
             title: "Error",
-            description: "Failed to save data to the database.",
+            description: "Failed to save data. Check permissions and network.",
             variant: "destructive",
         });
+    } finally {
+        setLoading(false);
     }
-    setLoading(false);
   };
   
   if (!db) {
     return (
         <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-100 text-black">
-            <div>Loading Database...</div>
+            <div>Connecting to Database...</div>
         </div>
     );
   }
@@ -159,6 +163,9 @@ export default function AdminPage() {
                   />
                 </div>
                 
+                {loading ? (
+                    <div className="text-center py-8">Loading data for selected date...</div>
+                ) : (
                 <div className="space-y-6">
                   {timeSlots.map(time => (
                     <div key={time} className="p-4 border rounded-lg">
@@ -192,7 +199,7 @@ export default function AdminPage() {
                     </div>
                   ))}
                 </div>
-
+                )}
                 <div className="mt-8 flex justify-end">
                   <Button type="submit" className="bg-orange-500 hover:bg-orange-600" disabled={loading}>
                     {loading ? 'Saving...' : 'Save Changes'}

@@ -18,7 +18,6 @@ import {
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { collection, getDocs, query, limit, orderBy } from 'firebase/firestore';
-import { parse, compareDesc } from 'date-fns';
 
 type TimeData = {
     jodi: string;
@@ -50,28 +49,16 @@ export default function JodiFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            // Firestore doesn't support ordering by document ID in a date format like 'dd-MM-yy' well.
-            // We fetch and sort on the client. For larger datasets, a timestamp field would be better.
-            const q = query(jodiCollectionRef, limit(90));
+            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(90));
             const querySnapshot = await getDocs(q);
 
             const data: RowData[] = [];
             querySnapshot.forEach((doc) => {
+                // The doc.id is already the formatted date string 'dd-MM-yy'
                 data.push({ date: doc.id, times: doc.data().times });
             });
             
-            const sortedData = data.sort((a, b) => {
-                try {
-                    const dateA = parse(a.date, 'dd-MM-yy', new Date());
-                    const dateB = parse(b.date, 'dd-MM-yy', new Date());
-                    return compareDesc(dateA, dateB);
-                } catch (e) {
-                    console.error("Error parsing date for sorting:", e);
-                    return 0; // Don't sort if dates are invalid
-                }
-            });
-
-            setJodiData(sortedData);
+            setJodiData(data);
         } catch (error) {
             console.error("Error fetching jodi data: ", error);
         }
@@ -91,7 +78,7 @@ export default function JodiFinderPage() {
   );
   
   if (!db) {
-    return <div className="flex h-screen w-full flex-col items-center justify-center bg-white text-black">Loading...</div>;
+    return <div className="flex h-screen w-full flex-col items-center justify-center bg-white text-black">Connecting to database...</div>;
   }
 
   return (
