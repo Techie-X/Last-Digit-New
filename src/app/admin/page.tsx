@@ -2,8 +2,8 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { db } from '@/lib/firebase';
-import { doc, setDoc, getDoc } from 'firebase/firestore';
+import { getDb } from '@/lib/firebase';
+import { doc, setDoc, getDoc, type Firestore } from 'firebase/firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -26,12 +26,20 @@ export default function AdminPage() {
   const [data, setData] = useState<DailyData>({});
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
+  const [db, setDb] = useState<Firestore | null>(null);
 
   useEffect(() => {
-    fetchDataForDate(selectedDate);
-  }, [selectedDate]);
+    setDb(getDb());
+  }, []);
+
+  useEffect(() => {
+    if (db) {
+        fetchDataForDate(selectedDate);
+    }
+  }, [selectedDate, db]);
 
   const fetchDataForDate = async (dateStr: string) => {
+    if (!db) return;
     setLoading(true);
     const date = parse(dateStr, 'yyyy-MM-dd', new Date());
     const docId = format(date, 'dd-MM-yy');
@@ -86,6 +94,7 @@ export default function AdminPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!db) return;
     setLoading(true);
 
     const date = parse(selectedDate, 'yyyy-MM-dd', new Date());
@@ -180,7 +189,7 @@ export default function AdminPage() {
                 )}
 
                 <div className="mt-8 flex justify-end">
-                  <Button type="submit" disabled={loading} className="bg-orange-500 hover:bg-orange-600">
+                  <Button type="submit" disabled={loading || !db} className="bg-orange-500 hover:bg-orange-600">
                     {loading ? 'Saving...' : 'Save Changes'}
                   </Button>
                 </div>

@@ -16,8 +16,8 @@ import {
 } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
-import { db } from '@/lib/firebase';
-import { collection, getDocs, query, limit } from 'firebase/firestore';
+import { getDb } from '@/lib/firebase';
+import { collection, getDocs, query, limit, type Firestore } from 'firebase/firestore';
 import { parse } from 'date-fns';
 
 type TimeData = {
@@ -40,9 +40,15 @@ export default function LastNumberFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [lastNumberData, setLastNumberData] = useState<RowData[]>([]);
   const [loading, setLoading] = useState(true);
+  const [db, setDb] = useState<Firestore | null>(null);
 
   useEffect(() => {
+    setDb(getDb());
+  }, []);
+  
+  useEffect(() => {
     const fetchData = async () => {
+        if (!db) return;
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
@@ -67,8 +73,10 @@ export default function LastNumberFinderPage() {
         setLoading(false);
     };
 
-    fetchData();
-  }, []);
+    if (db) {
+      fetchData();
+    }
+  }, [db]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 1);

@@ -2,11 +2,8 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp, FirebaseApp } from "firebase/app";
 import { getFirestore, initializeFirestore, memoryLocalCache, Firestore } from "firebase/firestore";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
 
 // Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
 const firebaseConfig = {
   apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
   authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
@@ -17,22 +14,29 @@ const firebaseConfig = {
   measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
 };
 
-// Initialize Firebase
 let app: FirebaseApp;
-if (!getApps().length) {
-  app = initializeApp(firebaseConfig);
-} else {
-  app = getApp();
-}
-
 let db: Firestore;
 
-// Ensure Firestore is only initialized on the client side
-if (typeof window !== 'undefined') {
+function initializeServices() {
+    const isConfigured = getApps().length > 0;
+    if (!isConfigured) {
+        app = initializeApp(firebaseConfig);
+    } else {
+        app = getApp();
+    }
     db = initializeFirestore(app, {
-      localCache: memoryLocalCache(),
+        localCache: memoryLocalCache(),
     });
 }
 
-// Export db, which will be undefined on the server
-export { db };
+// This function will be called from client components to ensure
+// Firebase is only initialized on the client-side.
+export function getDb() {
+    if (typeof window !== 'undefined') {
+        if (!db) {
+            initializeServices();
+        }
+        return db;
+    }
+    return null;
+}
