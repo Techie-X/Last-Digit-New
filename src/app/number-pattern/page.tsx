@@ -34,7 +34,7 @@ const NumberPatternPage = () => {
                   <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center mr-4">
                     <List className="h-6 w-6 text-white" />
                   </div>
-                  <span className="font-normal text-[13px] text-gray-800">Show First Prize Last Number Full List</span>
+                  <span className="font-medium text-[13px] text-gray-800">Show First Prize Last Number Full List</span>
                 </div>
               </Card>
             </Link>
@@ -44,7 +44,7 @@ const NumberPatternPage = () => {
                   <div className="w-10 h-10 rounded-full bg-red-600 flex items-center justify-center mr-4">
                     <Youtube className="h-6 w-6 text-white" />
                   </div>
-                  <span className="font-normal text-[13px] text-gray-800">View this ad to know the Lucky Number</span>
+                  <span className="font-medium text-[13px] text-gray-800">View this ad to know the Lucky Number</span>
                 </div>
               </Card>
             </Link>
