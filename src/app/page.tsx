@@ -70,12 +70,14 @@ export default function Home() {
                 className="flex-1"
               />
             </Link>
-            <InfoCard
-              icon={Grid}
-              title="Number Combination"
-              iconBgColor="bg-purple-500"
-              className="flex-1"
-            />
+            <Link href="/number-combination" className="flex">
+                <InfoCard
+                  icon={Grid}
+                  title="Number Combination"
+                  iconBgColor="bg-purple-500"
+                  className="flex-1"
+                />
+            </Link>
           </div>
           <InfoCard
             icon={Share2}
