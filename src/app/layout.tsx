@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'Last Digit',
+  title: 'LAST DIGIT',
   description: 'Lottery Result Last Digit',
 };
 
