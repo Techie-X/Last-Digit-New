@@ -16,46 +16,58 @@ import {
 } from '@/components/ui/table';
 import { Card } from '@/components/ui/card';
 import { ScrollArea } from '@/components/ui/scroll-area';
+import { db } from '@/lib/firebase';
+import { collection, getDocs, query, limit } from 'firebase/firestore';
+import { parse } from 'date-fns';
 
-// Function to generate mock data for the last 90 days
-const generateLastNumberData = (days: number) => {
-  const data = [];
-  const today = new Date();
-  for (let i = 0; i < days; i++) {
-    const date = new Date(today);
-    date.setDate(today.getDate() - i);
-    const day = String(date.getDate()).padStart(2, '0');
-    const month = String(date.getMonth() + 1).padStart(2, '0');
-    const year = String(date.getFullYear()).slice(-2);
-    
-    const getRandomLastNumber = () => {
-        // Occasionally return an empty string
-        if (Math.random() < 0.1) return '';
-        return String(Math.floor(Math.random() * 10));
-    }
+type TimeData = {
+    jodi: string;
+    lastNumber: string;
+};
 
-    data.push({
-      date: `${day}-${month}-${year}`,
-      times: {
-        '11 AM': getRandomLastNumber(),
-        '12 PM': getRandomLastNumber(),
-        '04 PM': getRandomLastNumber(),
-        '07 PM': getRandomLastNumber(),
-        '09 PM': getRandomLastNumber(),
-      },
-    });
-  }
-  return data;
+type Times = {
+    [key: string]: TimeData;
+};
+
+type RowData = {
+    date: string;
+    times: Times;
 };
 
 const timeSlots = ['11 AM', '12 PM', '04 PM', '07 PM', '09 PM'];
 
 export default function LastNumberFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
-  const [lastNumberData, setLastNumberData] = useState<any[]>([]);
+  const [lastNumberData, setLastNumberData] = useState<RowData[]>([]);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLastNumberData(generateLastNumberData(90));
+    const fetchData = async () => {
+        setLoading(true);
+        try {
+            const jodiCollectionRef = collection(db, 'jodiData');
+            const q = query(jodiCollectionRef, limit(90));
+            const querySnapshot = await getDocs(q);
+
+            const data: RowData[] = [];
+            querySnapshot.forEach((doc) => {
+                data.push({ date: doc.id, times: doc.data().times });
+            });
+
+            const sortedData = data.sort((a, b) => {
+                const dateA = parse(a.date, 'dd-MM-yy', new Date());
+                const dateB = parse(b.date, 'dd-MM-yy', new Date());
+                return dateB.getTime() - dateA.getTime();
+            });
+
+            setLastNumberData(sortedData);
+        } catch (error) {
+            console.error("Error fetching last number data: ", error);
+        }
+        setLoading(false);
+    };
+
+    fetchData();
   }, []);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -64,7 +76,7 @@ export default function LastNumberFinderPage() {
   };
   
   const hasMatches = lastNumberData.some(row => 
-    Object.values(row.times).some(num => num.includes(searchQuery) && searchQuery)
+    Object.values(row.times).some(time => time.lastNumber?.includes(searchQuery) && searchQuery)
   );
   
   return (
@@ -108,11 +120,16 @@ export default function LastNumberFinderPage() {
                     </TableRow>
                   </TableHeader>
                   <TableBody>
-                    {lastNumberData.map(({ date, times }) => (
+                     {loading ? (
+                        <TableRow>
+                            <TableCell colSpan={timeSlots.length + 1} className="text-center p-8">Loading...</TableCell>
+                        </TableRow>
+                    ) : (
+                    lastNumberData.map(({ date, times }) => (
                       <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
                         <TableCell className="font-normal text-center text-[13px] p-2">{date}</TableCell>
                         {timeSlots.map(slot => {
-                          const number = times[slot as keyof typeof times] || '';
+                          const number = times[slot]?.lastNumber || '';
                           const isHighlighted = searchQuery && number.includes(searchQuery);
                           return (
                             <TableCell key={slot} className="text-center text-[13px] p-2 font-normal">
@@ -123,14 +140,15 @@ export default function LastNumberFinderPage() {
                           );
                         })}
                       </TableRow>
-                    ))}
+                    ))
+                    )}
                   </TableBody>
                 </Table>
               </Card>
             </ScrollArea>
           </div>
 
-          {searchQuery && !hasMatches && (
+          {searchQuery && !hasMatches && !loading && (
             <p className="text-center text-gray-500 mt-6">No results found for "{searchQuery}"</p>
           )}
         </div>
