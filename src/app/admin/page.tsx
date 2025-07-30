@@ -24,56 +24,50 @@ type DailyData = {
 export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(format(new Date(), 'yyyy-MM-dd'));
   const [data, setData] = useState<DailyData>({});
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(true);
   const { toast } = useToast();
-  const [db, setDb] = useState<Firestore | null>(null);
 
   useEffect(() => {
-    setDb(getDb());
-  }, []);
-
-  useEffect(() => {
-    if (db) {
-        fetchDataForDate(selectedDate);
-    }
-  }, [selectedDate, db]);
-
-  const fetchDataForDate = async (dateStr: string) => {
-    if (!db) return;
-    setLoading(true);
-    const date = parse(dateStr, 'yyyy-MM-dd', new Date());
-    const docId = format(date, 'dd-MM-yy');
-    const docRef = doc(db, 'jodiData', docId);
-    
-    try {
-      const docSnap = await getDoc(docRef);
-      if (docSnap.exists()) {
-        const fetchedData = docSnap.data().times;
-        const formattedData: DailyData = {};
-        timeSlots.forEach(slot => {
-            formattedData[slot] = { 
-                jodi: fetchedData[slot]?.jodi || '', 
-                lastNumber: fetchedData[slot]?.lastNumber || '' 
-            };
-        });
-        setData(formattedData);
-      } else {
-        const emptyData: DailyData = {};
-        timeSlots.forEach(slot => {
-            emptyData[slot] = { jodi: '', lastNumber: '' };
-        });
-        setData(emptyData);
+    const fetchDataForDate = async (dateStr: string) => {
+      const db = getDb();
+      if (!db) return;
+      setLoading(true);
+      const date = parse(dateStr, 'yyyy-MM-dd', new Date());
+      const docId = format(date, 'dd-MM-yy');
+      const docRef = doc(db, 'jodiData', docId);
+      
+      try {
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+          const fetchedData = docSnap.data().times;
+          const formattedData: DailyData = {};
+          timeSlots.forEach(slot => {
+              formattedData[slot] = { 
+                  jodi: fetchedData[slot]?.jodi || '', 
+                  lastNumber: fetchedData[slot]?.lastNumber || '' 
+              };
+          });
+          setData(formattedData);
+        } else {
+          const emptyData: DailyData = {};
+          timeSlots.forEach(slot => {
+              emptyData[slot] = { jodi: '', lastNumber: '' };
+          });
+          setData(emptyData);
+        }
+      } catch (error) {
+        console.error("Error fetching data: ", error);
+        toast({
+          title: "Error",
+          description: "Failed to fetch data. Please try again.",
+          variant: "destructive",
+        })
       }
-    } catch (error) {
-      console.error("Error fetching data: ", error);
-      toast({
-        title: "Error",
-        description: "Failed to fetch data. Please try again.",
-        variant: "destructive",
-      })
-    }
-    setLoading(false);
-  };
+      setLoading(false);
+    };
+    
+    fetchDataForDate(selectedDate);
+  }, [selectedDate, toast]);
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     setSelectedDate(e.target.value);
@@ -94,7 +88,15 @@ export default function AdminPage() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!db) return;
+    const db = getDb();
+    if (!db) {
+        toast({
+            title: "Error",
+            description: "Database connection not available.",
+            variant: "destructive",
+        });
+        return;
+    }
     setLoading(true);
 
     const date = parse(selectedDate, 'yyyy-MM-dd', new Date());
@@ -189,7 +191,7 @@ export default function AdminPage() {
                 )}
 
                 <div className="mt-8 flex justify-end">
-                  <Button type="submit" disabled={loading || !db} className="bg-orange-500 hover:bg-orange-600">
+                  <Button type="submit" disabled={loading} className="bg-orange-500 hover:bg-orange-600">
                     {loading ? 'Saving...' : 'Save Changes'}
                   </Button>
                 </div>

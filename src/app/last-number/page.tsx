@@ -40,15 +40,15 @@ export default function LastNumberFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [lastNumberData, setLastNumberData] = useState<RowData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [db, setDb] = useState<Firestore | null>(null);
 
   useEffect(() => {
-    setDb(getDb());
-  }, []);
-  
-  useEffect(() => {
     const fetchData = async () => {
-        if (!db) return;
+        const db = getDb();
+        if (!db) {
+            console.error("Firestore not initialized");
+            setLoading(false);
+            return;
+        }
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
@@ -73,10 +73,8 @@ export default function LastNumberFinderPage() {
         setLoading(false);
     };
 
-    if (db) {
-      fetchData();
-    }
-  }, [db]);
+    fetchData();
+  }, []);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 1);
