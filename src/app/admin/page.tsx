@@ -34,13 +34,8 @@ export default function AdminPage() {
   const [selectedDate, setSelectedDate] = useState(new Date().toISOString().split('T')[0]);
   const [data, setData] = useState<DailyData>(getInitialData());
   const [loading, setLoading] = useState(false);
-  const [isClient, setIsClient] = useState(false);
   const { toast } = useToast();
   const db = useFirestore();
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   const fetchDataForDate = useCallback(async (db: Firestore, date: string) => {
       setLoading(true);
@@ -74,10 +69,10 @@ export default function AdminPage() {
   }, [toast]);
 
   useEffect(() => {
-    if (db && selectedDate && isClient) {
+    if (db && selectedDate) {
         fetchDataForDate(db, selectedDate);
     }
-  }, [selectedDate, db, fetchDataForDate, isClient]);
+  }, [selectedDate, db, fetchDataForDate]);
 
 
   const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -128,9 +123,13 @@ export default function AdminPage() {
     }
     setLoading(false);
   };
-
-  if (!isClient) {
-    return null; // or a loading spinner
+  
+  if (!db) {
+    return (
+        <div className="flex min-h-screen w-full flex-col items-center justify-center bg-gray-100 text-black">
+            <div>Loading Database...</div>
+        </div>
+    );
   }
 
   return (

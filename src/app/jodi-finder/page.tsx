@@ -40,12 +40,7 @@ export default function JodiFinderPage() {
   const [searchQuery, setSearchQuery] = useState('');
   const [jodiData, setJodiData] = useState<RowData[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isClient, setIsClient] = useState(false);
   const db = useFirestore();
-
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
 
   useEffect(() => {
     const fetchData = async () => {
@@ -83,10 +78,8 @@ export default function JodiFinderPage() {
         setLoading(false);
     };
 
-    if (isClient) {
-      fetchData();
-    }
-  }, [db, isClient]);
+    fetchData();
+  }, [db]);
 
   const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const value = e.target.value.replace(/[^0-9]/g, '').slice(0, 2);
@@ -97,8 +90,8 @@ export default function JodiFinderPage() {
     Object.values(row.times).some(time => time.jodi?.includes(searchQuery) && searchQuery)
   );
   
-  if (!isClient) {
-    return null; // Or a loading skeleton
+  if (!db) {
+    return <div className="flex h-screen w-full flex-col items-center justify-center bg-white text-black">Loading...</div>;
   }
 
   return (

@@ -9,9 +9,11 @@ export function useFirestore() {
   const [db, setDb] = useState<Firestore | null>(null);
 
   useEffect(() => {
-    // getDb() function ensures Firebase is initialized only on the client
-    const firestoreInstance = getDb();
-    setDb(firestoreInstance);
+    // This check ensures that getDb() is only called on the client side.
+    if (typeof window !== 'undefined') {
+        const firestoreInstance = getDb();
+        setDb(firestoreInstance);
+    }
   }, []);
 
   return db;

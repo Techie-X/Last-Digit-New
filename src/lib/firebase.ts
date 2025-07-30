@@ -19,21 +19,20 @@ let db: Firestore | null = null;
 
 // This function will be called from client components to ensure
 // Firebase is only initialized on the client-side.
-export function getDb(): Firestore | null {
-    if (typeof window !== 'undefined') {
-        // This code will only run in the browser
-        if (!db) {
-            if (getApps().length === 0) {
-                app = initializeApp(firebaseConfig);
-            } else {
-                app = getApp();
-            }
-            db = initializeFirestore(app, {
-                localCache: memoryLocalCache(),
-            });
-        }
+export function getDb(): Firestore {
+    if (db) {
         return db;
     }
-    // On the server, return null
-    return null;
+
+    if (getApps().length === 0) {
+        app = initializeApp(firebaseConfig);
+    } else {
+        app = getApp();
+    }
+    
+    db = initializeFirestore(app, {
+        localCache: memoryLocalCache(),
+    });
+
+    return db;
 }
