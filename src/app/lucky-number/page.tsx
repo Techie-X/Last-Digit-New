@@ -14,18 +14,21 @@ const seededRandom = (seed: number) => {
 };
 
 const generateDailyNumbers = (count: number, max: number): number[] => {
-    const numbers: number[] = [];
+    const numbers = new Set<number>();
     // Create a seed from the current date (year, month, day)
     const date = new Date();
     const seed = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
 
     let currentSeed = seed;
-    for (let i = 0; i < count; i++) {
-        // Use the pseudo-random generator
-        const randomValue = seededRandom(currentSeed + i); // Increment seed for different numbers
-        numbers.push(Math.floor(randomValue * (max + 1)));
+    let attempts = 0;
+    while (numbers.size < count && attempts < 100) { // Safety break
+        const randomValue = seededRandom(currentSeed);
+        const newNumber = Math.floor(randomValue * (max + 1));
+        numbers.add(newNumber);
+        currentSeed++;
+        attempts++;
     }
-    return numbers;
+    return Array.from(numbers);
 };
 
 
