@@ -27,47 +27,41 @@ export default function PrivacyPolicyPage() {
           <div className="mx-auto max-w-2xl">
             <Card>
               <CardHeader>
-                <CardTitle>Privacy Policy for Lucky Sevens</CardTitle>
+                <CardTitle>Privacy Policy for LAST</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4 text-sm text-gray-700">
-                <p><strong>Last Updated:</strong> {new Date().toLocaleDateString()}</p>
+                <p><strong>Effective Date:</strong> 04/08/2025</p>
 
-                <p>Welcome to Lucky Sevens ("we", "our", "us"). We are committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our mobile application (the "App"). Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the application.</p>
+                <p>At LAST, we are committed to respecting your privacy. This Privacy Policy explains how our app handles your information.</p>
 
-                <h3 className="font-bold text-base text-black">Information We Collect</h3>
-                <p>We may collect information about you in a variety of ways. The information we may collect via the App includes:</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>
-                    <strong>Personal Data:</strong> Personally identifiable information, such as your name and date of birth, that you voluntarily give to us when using features like the Lucky Number Generator. You are under no obligation to provide us with personal information of any kind; however, your refusal to do so may prevent you from using certain features of the App.
-                  </li>
-                  <li>
-                    <strong>Lottery Data:</strong> We store and display historical lottery result data to provide features like Jodi Finder and Number Pattern Analysis. This data is not linked to any personal user information.
-                  </li>
-                  <li>
-                    <strong>Usage Data:</strong> We may automatically collect standard usage data and metrics through services like Firebase Analytics to understand how our App is being used and to improve user experience. This may include your device type, IP address, and interactions within the App.
-                  </li>
+                <h3 className="font-bold text-base text-black">1. No Data Collection</h3>
+                <p>We do not collect, store, or share any personal information. The app is designed to run entirely on your device without transmitting any data to our servers or any third-party services.</p>
+
+                <h3 className="font-bold text-base text-black">2. No Permissions Required</h3>
+                <p>The LAST app does not request or access any of the following:</p>
+                <ul className="list-disc pl-6 space-y-1">
+                  <li>Camera</li>
+                  <li>Microphone</li>
+                  <li>Gallery or Photos</li>
+                  <li>Location</li>
+                  <li>Contacts</li>
+                  <li>Files and Media</li>
                 </ul>
 
-                <h3 className="font-bold text-base text-black">How We Use Your Information</h3>
-                <p>Having accurate information permits us to provide you with a smooth, efficient, and customized experience. Specifically, we may use information collected about you via the App to:</p>
-                <ul className="list-disc pl-6 space-y-2">
-                  <li>Generate personalized lucky numbers based on the data you provide.</li>
-                  <li>Analyze usage and trends to improve our App and services.</li>
-                  <li>Maintain and operate the App.</li>
-                  <li>Provide you with customer support.</li>
-                </ul>
+                <h3 className="font-bold text-base text-black">3. No Account or Login</h3>
+                <p>You do not need to create an account or log in to use this app. We believe in providing a simple and private user experience.</p>
 
-                <h3 className="font-bold text-base text-black">Third-Party Services</h3>
-                <p>We use Firebase, a platform developed by Google, for backend services, including database management (Firestore) and analytics. Firebase has its own privacy policy, and we encourage you to review it. We do not share your personally identifiable information with any other third parties.</p>
+                <h3 className="font-bold text-base text-black">4. No Ads or Analytics</h3>
+                <p>We do not use any advertising or analytics tools. Your activity within the app is not tracked or analyzed in any way.</p>
+                
+                <h3 className="font-bold text-base text-black">5. Children’s Privacy</h3>
+                <p>This app is suitable for all users. Since we do not collect any information, we also fully comply with children’s privacy laws such as COPPA and similar global standards.</p>
 
-                <h3 className="font-bold text-base text-black">Security of Your Information</h3>
-                <p>We use administrative, technical, and physical security measures to help protect your personal information. While we have taken reasonable steps to secure the personal information you provide to us, please be aware that despite our efforts, no security measures are perfect or impenetrable, and no method of data transmission can be guaranteed against any interception or other type of misuse.</p>
+                <h3 className="font-bold text-base text-black">6. Changes to this Policy</h3>
+                <p>We may update this privacy policy in the future. If we do, we will post the updated policy here. Since the app does not have a login or notification system, please check this page periodically.</p>
 
-                <h3 className="font-bold text-base text-black">Changes to This Privacy Policy</h3>
-                <p>We may update this Privacy Policy from time to time. We will notify you of any changes by updating the "Last Updated" date of this Privacy Policy. You are encouraged to periodically review this Privacy Policy to stay informed of updates.</p>
-
-                <h3 className="font-bold text-base text-black">Contact Us</h3>
-                <p>If you have questions or comments about this Privacy Policy, please contact us at: [Your Contact Email or Form Link]</p>
+                <h3 className="font-bold text-base text-black">7. Contact Us</h3>
+                <p>If you have any questions or concerns about this Privacy Policy, you can contact us at: help.lastdigit@gmail.com</p>
               </CardContent>
             </Card>
           </div>
