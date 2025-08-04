@@ -80,6 +80,7 @@ export default function Home() {
             icon={Share2}
             title="Share This App"
             iconBgColor="bg-indigo-500"
+            className="share-card"
           />
         </div>
       </main>
