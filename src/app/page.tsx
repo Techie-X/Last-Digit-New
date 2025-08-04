@@ -22,7 +22,7 @@ const Header = () => (
         <line x1="5" y1="50" x2="95" y2="50" stroke="white" strokeWidth="2" />
       </svg>
     </div>
-    <h1 className="text-4xl font-bold tracking-wider text-white">
+    <h1 className="text-[28px] font-bold tracking-wider text-white">
       LAST DIGIT
     </h1>
     <p className="text-lg text-white/80">Lottery Result Last Digit</p>
