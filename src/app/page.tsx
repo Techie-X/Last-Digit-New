@@ -25,7 +25,7 @@ const Header = () => (
     <h1 className="text-[32px] font-bold tracking-wider text-white">
       LAST DIGIT
     </h1>
-    <p className="text-[20px] text-white/80">Lottery Result Last Digit</p>
+    <p className="text-[15px] font-normal text-white/80">Lottery Result Last Digit</p>
   </header>
 );
 
