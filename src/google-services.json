@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "411192652229",
+    "firebase_url": "https://lucky-sevens-imqul-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "lucky-sevens-imqul",
+    "storage_bucket": "lucky-sevens-imqul.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:411192652229:android:e4325f30e558bd8d6f5bac",
+        "android_client_info": {
+          "package_name": "jp.lastdigit.com"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2inA6eXs-fEqZNKiqNvFPc8nAL0oKQ4I"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
