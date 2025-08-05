@@ -7,10 +7,11 @@ import { getAuth, type Auth } from "firebase/auth";
 const firebaseConfig = {
   apiKey: "AIzaSyCmiw9DuhcJ2hQJGTClhXSUFt43LDjRomM",
   authDomain: "lucky-sevens-imqul.firebaseapp.com",
+  databaseURL: "https://lucky-sevens-imqul-default-rtdb.asia-southeast1.firebasedatabase.app",
   projectId: "lucky-sevens-imqul",
-  storageBucket: "lucky-sevens-imqul.appspot.com",
+  storageBucket: "lucky-sevens-imqul.firebasestorage.app",
   messagingSenderId: "411192652229",
-  appId: "1:411192652229:web:09f2b9e5c6b6d2ac6f5bac"
+  appId: "1:411192652229:web:ee2d7ad4053cd7a36f5bac"
 };
 
 let app: FirebaseApp;
