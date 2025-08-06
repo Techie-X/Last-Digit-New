@@ -1,0 +1,39 @@
+
+{
+  "packageId": "jp.lastdigit.com",
+  "host": "lucky-sevens-imqul.web.app",
+  "name": "LAST DIGIT",
+  "launcherName": "LAST",
+  "display": "standalone",
+  "themeColor": "#2a3a7c",
+  "navigationColor": "#000000",
+  "backgroundColor": "#2a3a7c",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
+  "maskableIconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
+  "monochromeIconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "./twa-signing-key.keystore",
+    "alias": "android"
+  },
+  "appVersionName": "1",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://lucky-sevens-imqul.web.app/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "enableSiteSettingsShortcut": true,
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "fullScopeUrl": "https://lucky-sevens-imqul.web.app/",
+  "minSdkVersion": 19,
+  "orientation": "portrait",
+  "fingerprints": [],
+  "appVersion": "1"
+}
