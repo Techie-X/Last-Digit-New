@@ -51,5 +51,12 @@
       "value": "C6:FE:3F:8C:D5:E4:6E:47:55:62:18:88:4E:E9:C0:B6:38:9B:2A:73:A7:29:B0:3F:D2:E4:46:BE:C9:4F:39:CF"
     }
   ],
+  "assetStatements": [{
+    "relation": "delegate_permission/common.handle_all_urls",
+    "target": {
+      "namespace": "web",
+      "site": "https://studio--lucky-sevens-imqul.us-central1.hosted.app"
+    }
+  }],
   "appVersion": "1"
 }
