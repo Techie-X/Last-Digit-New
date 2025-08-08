@@ -7,6 +7,9 @@
   "display": "standalone",
   "themeColor": "#2a3a7c",
   "navigationColor": "#000000",
+  "navigationColorDark": "#000000",
+  "navigationDividerColor": "#000000",
+  "navigationDividerColorDark": "#000000",
   "backgroundColor": "#2a3a7c",
   "enableNotifications": true,
   "startUrl": "/",
@@ -50,4 +53,3 @@
   ],
   "appVersion": "1"
 }
-
