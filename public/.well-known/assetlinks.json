@@ -1,12 +1,13 @@
-
-[{
-  "relation": ["delegate_permission/common.handle_all_urls"],
-  "target": {
-    "namespace": "android_app",
-    "package_name": "jp.lastdigit.com",
-    "sha256_cert_fingerprints": [
-      "A7:AE:5A:E4:62:BC:27:37:8B:31:89:69:24:64:C0:3E:2C:EC:A6:F1:39:E3:CE:6D:D8:B5:E6:9A:98:09:44:3C",
-      "9E:4E:F9:00:AB:45:88:CD:FF:41:24:CC:88:FC:6A:39:2F:FD:E7:77:1A:79:FF:3E:53:DE:25:ED:58:98:9F:F0"
-    ]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "jp.lastdigit.com",
+      "sha256_cert_fingerprints": [
+        "C3:7B:4E:1C:08:C0:64:CA:04:FF:11:D4:D0:12:A9:31:BA:40:17:61:17:A2:D3:FB:B5:5A:FE:42:91:CC:95:3A",
+        "C6:FE:3F:8C:D5:E4:6E:47:55:62:18:88:4E:E9:C0:B6:38:9B:2A:73:A7:29:B0:3F:D2:E4:46:BE:C9:4F:39:CF"
+      ]
+    }
   }
-}]
+]]
