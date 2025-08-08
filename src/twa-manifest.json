@@ -24,7 +24,11 @@
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://lucky-sevens-imqul.web.app/manifest.json",
   "fallbackType": "customtabs",
-  "features": {},
+  "features": {
+    "playIntegrity": {
+      "enabled": true
+    }
+  },
   "alphaDependencies": {
     "enabled": false
   },
