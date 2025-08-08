@@ -52,11 +52,8 @@
     }
   ],
   "assetStatements": [{
-    "relation": "delegate_permission/common.handle_all_urls",
-    "target": {
-      "namespace": "web",
-      "site": "https://studio--lucky-sevens-imqul.us-central1.hosted.app"
-    }
+    "include": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/.well-known/assetlinks.json",
+    "relation": "delegate_permission/common.handle_all_urls"
   }],
   "appVersion": "1"
 }
