@@ -1,7 +1,7 @@
 
 {
   "packageId": "jp.lastdigit.com",
-  "host": "lucky-sevens-imqul.web.app",
+  "host": "studio--lucky-sevens-imqul.us-central1.hosted.app",
   "name": "LAST DIGIT",
   "launcherName": "LAST",
   "display": "standalone",
@@ -13,9 +13,9 @@
   "backgroundColor": "#2a3a7c",
   "enableNotifications": true,
   "startUrl": "/",
-  "iconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
-  "maskableIconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
-  "monochromeIconUrl": "https://lucky-sevens-imqul.web.app/icon.png",
+  "iconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
+  "maskableIconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
+  "monochromeIconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
     "path": "./twa-signing-key.keystore",
@@ -25,7 +25,7 @@
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
-  "webManifestUrl": "https://lucky-sevens-imqul.web.app/manifest.json",
+  "webManifestUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/manifest.json",
   "fallbackType": "customtabs",
   "features": {
     "playIntegrity": {
@@ -38,7 +38,7 @@
   "enableSiteSettingsShortcut": true,
   "isChromeOSOnly": false,
   "isMetaQuest": false,
-  "fullScopeUrl": "https://lucky-sevens-imqul.web.app/",
+  "fullScopeUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/",
   "minSdkVersion": 19,
   "orientation": "portrait",
   "fingerprints": [
