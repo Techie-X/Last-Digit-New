@@ -1,6 +1,7 @@
+
 {
   "packageId": "jp.lastdigit.com",
-  "host": "https://studio--lucky-sevens-imqul.us-central1.hosted.app",
+  "host": "studio--lucky-sevens-imqul.us-central1.hosted.app",
   "name": "LAST DIGIT",
   "launcherName": "LAST",
   "display": "standalone",
@@ -26,7 +27,11 @@
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/manifest.json",
   "fallbackType": "customtabs",
-  "features": {},
+  "features": {
+    "playIntegrity": {
+      "enabled": true
+    }
+  },
   "alphaDependencies": {
     "enabled": false
   },
@@ -36,6 +41,15 @@
   "fullScopeUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/",
   "minSdkVersion": 19,
   "orientation": "portrait",
-  "fingerprints": [],
+  "fingerprints": [
+    {
+      "type": "sha256_cert",
+      "value": "C3:7B:4E:1C:08:C0:64:CA:04:FF:11:D4:D0:12:A9:31:BA:40:17:61:17:A2:D3:FB:B5:5A:FE:42:91:CC:95:3A"
+    },
+    {
+      "type": "sha256_cert",
+      "value": "C6:FE:3F:8C:D5:E4:6E:47:55:62:18:88:4E:E9:C0:B6:38:9B:2A:73:A7:29:B0:3F:D2:E4:46:BE:C9:4F:39:CF"
+    }
+  ],
   "appVersion": "1"
 }
