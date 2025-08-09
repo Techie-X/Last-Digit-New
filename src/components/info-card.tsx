@@ -18,8 +18,8 @@ export function InfoCard({ icon: Icon, title, className, iconBgColor }: InfoCard
         "flex items-center justify-center gap-3 p-4 text-center",
         isShareCard ? "flex-row" : "flex-col"
       )}>
-        <div className={cn("flex items-center justify-center rounded-full", iconBgColor, isShareCard ? "h-10 w-10" : "h-12 w-12")}>
-          <Icon className={cn("text-white", isShareCard ? "h-5 w-5" : "h-6 w-6")} />
+        <div className={cn("flex items-center justify-center rounded-full", iconBgColor, isShareCard ? "h-12 w-12" : "h-12 w-12")}>
+          <Icon className={cn("text-white", isShareCard ? "h-6 w-6" : "h-6 w-6")} />
         </div>
         <p className="text-sm font-medium text-slate-800">{title}</p>
       </CardContent>

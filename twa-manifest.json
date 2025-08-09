@@ -4,49 +4,27 @@
   "name": "LAST DIGIT",
   "launcherName": "LAST",
   "display": "standalone",
-  "themeColor": "#2a3a7c",
-  "navigationColor": "#000000",
+  "themeColor": "#FFFFFF",
+  "navigationColor": "#FFFFFF",
   "navigationColorDark": "#000000",
   "navigationDividerColor": "#000000",
   "navigationDividerColorDark": "#000000",
-  "backgroundColor": "#2a3a7c",
+  "backgroundColor": "#FFFFFF",
   "enableNotifications": true,
   "startUrl": "/",
   "iconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
-  "maskableIconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
-  "monochromeIconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/icon.png",
+  "maskableIconUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/maskable_icon.png",
   "splashScreenFadeOutDuration": 300,
   "signingKey": {
-    "path": "./twa-signing-key.keystore",
+    "path": "twa-signing-key.keystore",
     "alias": "android"
   },
-  "appVersionName": "1",
+  "appVersionName": "1.0.0",
   "appVersionCode": 1,
   "shortcuts": [],
   "generatorApp": "bubblewrap-cli",
   "webManifestUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/manifest.json",
   "fallbackType": "customtabs",
-  "features": {
-    "playIntegrity": {
-      "enabled": true
-    }
-  },
-  "alphaDependencies": {
-    "enabled": false
-  },
   "enableSiteSettingsShortcut": true,
-  "isChromeOSOnly": false,
-  "isMetaQuest": false,
-  "fullScopeUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/",
-  "minSdkVersion": 19,
-  "orientation": "portrait",
-  "fingerprints": [],
-  "assetStatements": [{
-    "relation": "delegate_permission/common.handle_all_urls",
-    "target": {
-      "namespace": "web",
-      "site": "https://studio--lucky-sevens-imqul.us-central1.hosted.app"
-    }
-  }],
-  "appVersion": "1"
+  "isChromeOSOnly": false
 }
