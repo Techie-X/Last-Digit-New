@@ -30,6 +30,26 @@ const Header = () => (
 );
 
 export default function Home() {
+
+  const handleShare = async () => {
+    const shareData = {
+      title: 'LAST DIGIT App',
+      text: 'Check out the LAST DIGIT app!',
+      url: 'https://play.google.com/store/apps/details?id=jp.lastdigit.com'
+    };
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else {
+        // Fallback for browsers that do not support the Web Share API
+        alert('Share functionality is not supported on this browser.');
+      }
+    } catch (error) {
+      console.error('Error sharing:', error);
+    }
+  };
+
+
   return (
     <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c]">
       <Header />
@@ -76,12 +96,14 @@ export default function Home() {
                 />
             </Link>
           </div>
-          <InfoCard
-            icon={Share2}
-            title="Share This App"
-            iconBgColor="bg-indigo-500"
-            className="share-card"
-          />
+          <div onClick={handleShare} className="cursor-pointer">
+            <InfoCard
+              icon={Share2}
+              title="Share This App"
+              iconBgColor="bg-indigo-500"
+              className="share-card"
+            />
+          </div>
         </div>
       </main>
     </div>
