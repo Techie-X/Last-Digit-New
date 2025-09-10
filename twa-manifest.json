@@ -1,5 +1,5 @@
 {
-  "packageId": "jp.lastdigit.com",
+  "packageId": "com.lastdigit.jp",
   "host": "studio--lucky-sevens-imqul.us-central1.hosted.app",
   "name": "LAST DIGIT",
   "launcherName": "LAST",
@@ -26,5 +26,8 @@
   "webManifestUrl": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/manifest.json",
   "fallbackType": "customtabs",
   "enableSiteSettingsShortcut": true,
-  "isChromeOSOnly": false
+  "isChromeOSOnly": false,
+  "assetStatements": [{
+    "include": "https://studio--lucky-sevens-imqul.us-central1.hosted.app/.well-known/assetlinks.json"
+  }]
 }
