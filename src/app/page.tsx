@@ -117,6 +117,7 @@ export default function Home() {
             />
           </div>
           <div className="bg-white/10 p-4 rounded-lg text-center mt-4">
+            <h3 className="text-sm font-bold text-white mb-2">DISCLAIMER</h3>
             <p className="text-xs text-white/80">
               This is not an official lottery result app. This app does not offer or promote any form of lottery betting or gambling. It is meant for informational purposes only.
             </p>
