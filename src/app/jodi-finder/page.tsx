@@ -49,7 +49,7 @@ export default function JodiFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(90));
+            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(20));
             const querySnapshot = await getDocs(q);
 
             const data: RowData[] = [];
