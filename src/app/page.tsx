@@ -7,7 +7,7 @@ import { InfoCard } from "@/components/info-card";
 import { useToast } from "@/hooks/use-toast";
 
 const Header = () => (
-  <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
+  <header className="flex flex-col items-center justify-center pt-8 pb-8 text-center">
     <div className="mb-4">
     <svg
         width="60"
