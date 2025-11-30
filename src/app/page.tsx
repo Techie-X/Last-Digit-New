@@ -4,6 +4,7 @@
 import Link from "next/link";
 import { Search, DollarSign, Grid, Share2, BarChart } from "lucide-react";
 import { InfoCard } from "@/components/info-card";
+import { useToast } from "@/hooks/use-toast";
 
 const Header = () => (
   <header className="flex flex-col items-center justify-center pt-12 pb-8 text-center">
@@ -30,22 +31,33 @@ const Header = () => (
 );
 
 export default function Home() {
+  const { toast } = useToast();
 
   const handleShare = async () => {
     const shareData = {
       title: 'LAST DIGIT App',
-      text: 'Check out the LAST DIGIT app!',
+      text: 'Check out the LAST DIGIT app for lottery results!',
       url: 'https://play.google.com/store/apps/details?id=jp.lastdigit.com'
     };
     try {
       if (navigator.share) {
         await navigator.share(shareData);
+      } else if (navigator.clipboard) {
+        await navigator.clipboard.writeText(shareData.url);
+        toast({
+          title: "Link Copied!",
+          description: "The app link has been copied to your clipboard.",
+        });
       } else {
-        // Fallback for browsers that do not support the Web Share API
-        alert('Share functionality is not supported on this browser.');
+        alert('Sharing is not supported on this browser.');
       }
     } catch (error) {
       console.error('Error sharing:', error);
+      toast({
+        title: "Error",
+        description: "Could not share the app.",
+        variant: "destructive",
+      });
     }
   };
 
@@ -103,6 +115,11 @@ export default function Home() {
               iconBgColor="bg-indigo-500"
               className="share-card"
             />
+          </div>
+          <div className="bg-white/10 p-4 rounded-lg text-center mt-4">
+            <p className="text-xs text-white/80">
+              This is not an official lottery result app. This app does not offer or promote any form of lottery betting or gambling. It is meant for informational purposes only.
+            </p>
           </div>
         </div>
       </main>
