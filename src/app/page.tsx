@@ -116,9 +116,9 @@ export default function Home() {
               className="share-card"
             />
           </div>
-          <div className="bg-white/10 p-4 rounded-lg text-center mt-4">
-            <h3 className="text-sm font-bold text-white mb-2">DISCLAIMER</h3>
-            <p className="text-xs text-white/80">
+          <div className="bg-white p-4 rounded-lg text-center mt-4 shadow-lg">
+            <h3 className="text-sm font-bold text-slate-800 mb-2">DISCLAIMER</h3>
+            <p className="text-xs text-slate-600">
               This is not an official lottery result app. This app does not offer or promote any form of lottery betting or gambling. It is meant for informational purposes only.
             </p>
           </div>
