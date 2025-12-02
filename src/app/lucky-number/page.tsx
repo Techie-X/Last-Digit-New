@@ -55,7 +55,7 @@ export default function LuckyNumberPage() {
                 <div className="w-10" />
             </header>
 
-            <main className="flex-1 p-4 flex flex-col items-center justify-center">
+            <main className="flex-1 py-4 px-4 flex flex-col items-center justify-center">
                 <div className="w-full max-w-md text-center">
                     <h2 className="text-xl font-medium mb-6">First Prize Last Digit</h2>
                     
