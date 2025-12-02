@@ -7,7 +7,7 @@ import { InfoCard } from "@/components/info-card";
 import { useToast } from "@/hooks/use-toast";
 
 const Header = () => (
-  <header className="flex flex-col items-center justify-center pt-4 pb-2 text-center">
+  <header className="flex flex-col items-center justify-center pt-8 pb-2 text-center">
     <div className="mb-4">
     <svg
         width="60"
@@ -26,7 +26,6 @@ const Header = () => (
     <h1 className="text-[32px] font-bold tracking-wider text-white">
       LAST DIGIT
     </h1>
-    <p className="text-[15px] font-normal text-white/80">Lottery Result Last Digit</p>
   </header>
 );
 
