@@ -1,9 +1,8 @@
-
 "use client";
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowLeft, Search } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { useFirestore } from '@/hooks/use-firestore';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -47,7 +46,7 @@ export default function LastNumberFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(20));
+            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(30));
             const querySnapshot = await getDocs(q);
 
             const data: RowData[] = [];
@@ -80,8 +79,8 @@ export default function LastNumberFinderPage() {
 
   return (
     <div className="flex h-screen w-full flex-col bg-white text-black">
-      <header className="flex items-center justify-between p-4 sticky top-0 z-20 bg-white/80 backdrop-blur-sm border-b">
-        <Button asChild variant="ghost" className="h-10 w-10 p-0">
+      <header className="flex items-center justify-between p-4 sticky top-0 z-20 bg-[#2a3a7c] text-white">
+        <Button asChild variant="ghost" className="h-10 w-10 p-0 text-white hover:bg-white/20">
           <Link href="/">
             <ArrowLeft className="h-6 w-6" />
           </Link>
@@ -92,20 +91,17 @@ export default function LastNumberFinderPage() {
         <div className="w-10" />
       </header>
       
-      <div className="p-4 border-b">
-        <div className="mx-auto max-w-xl w-full">
-            <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-gray-500" />
-                <Input
-                    type="text"
-                    placeholder="Search here"
-                    value={searchQuery}
-                    onChange={handleSearchChange}
-                    className="w-full rounded-full bg-gray-100 border-gray-300 pl-10 pr-4 py-2 text-black placeholder:text-gray-500 focus:ring-orange-500"
-                    maxLength={1}
-                />
-            </div>
-        </div>
+      <div className="p-4 flex items-center gap-4 border-b">
+        <label htmlFor="search-number" className="font-bold text-black shrink-0">SEARCH</label>
+        <Input
+          id="search-number"
+          type="text"
+          placeholder="Search Number"
+          value={searchQuery}
+          onChange={handleSearchChange}
+          className="w-full bg-white border-gray-400 text-black placeholder:text-gray-500 focus:ring-orange-500 rounded-md"
+          maxLength={1}
+        />
       </div>
       
       <main className="flex-1 overflow-y-auto">
