@@ -93,7 +93,7 @@ export default function JodiFinderPage() {
       </header>
       
       <div className="p-4 flex items-center gap-4 border-b">
-        <label htmlFor="search-number" className="font-bold text-black shrink-0">SEARCH NUMBER</label>
+        <label htmlFor="search-number" className="font-bold text-black shrink-0">SEARCH</label>
         <Input
           id="search-number"
           type="text"
@@ -124,12 +124,12 @@ export default function JodiFinderPage() {
                 ) : (
                 jodiData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
-                    <TableCell className="font-normal text-center text-[13px] p-2 border-r">{date}</TableCell>
+                    <TableCell className="font-medium text-center text-[13px] p-2 border-r">{date}</TableCell>
                     {timeSlots.map((slot, index) => {
                       const number = times[slot]?.jodi || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className={`text-center text-[13px] p-2 font-normal ${index < timeSlots.length - 1 ? 'border-r' : ''}`}>
+                        <TableCell key={slot} className={`text-center text-[13px] p-2 font-medium ${index < timeSlots.length - 1 ? 'border-r' : ''}`}>
                            <span className={`transition-all duration-300 ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
