@@ -58,8 +58,8 @@ export default function NumberCombinationPage() {
 
   return (
     <div className="flex h-screen w-full flex-col bg-white text-black">
-      <header className="flex items-center justify-between p-4 sticky top-0 z-10 bg-white/80 backdrop-blur-sm border-b">
-        <Button asChild variant="ghost" className="h-10 w-10 p-0">
+      <header className="flex items-center justify-between p-4 sticky top-0 z-20 bg-[#2a3a7c] text-white">
+        <Button asChild variant="ghost" className="h-10 w-10 p-0 text-white hover:bg-white/20">
           <Link href="/">
             <ArrowLeft className="h-6 w-6" />
           </Link>
