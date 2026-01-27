@@ -123,12 +123,12 @@ export default function LastNumberFinderPage() {
                 ) : (
                 lastNumberData.map(({ date, times }) => (
                   <TableRow key={date} className="border-b-gray-200 hover:bg-gray-50">
-                    <TableCell className="font-medium text-center text-[15px] p-2 border-r">{date}</TableCell>
+                    <TableCell className="font-medium text-center text-[16px] p-2 border-r">{date}</TableCell>
                     {timeSlots.map((slot, index) => {
                       const number = times[slot]?.lastNumber || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className={`text-center text-[15px] p-2 font-medium ${index < timeSlots.length - 1 ? 'border-r' : ''}`}>
+                        <TableCell key={slot} className={`text-center text-[16px] p-2 font-medium ${index < timeSlots.length - 1 ? 'border-r' : ''}`}>
                            <span className={`transition-all duration-300 ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
