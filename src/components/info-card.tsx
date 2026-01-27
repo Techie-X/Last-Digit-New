@@ -4,7 +4,7 @@ import { cn } from '@/lib/utils';
 
 interface InfoCardProps {
   icon: LucideIcon;
-  title: string;
+  title: string | React.ReactNode;
   className?: string;
   iconBgColor?: string;
 }
@@ -15,11 +15,11 @@ export function InfoCard({ icon: Icon, title, className, iconBgColor }: InfoCard
   return (
     <Card className={cn("rounded-lg border-none bg-white shadow-lg", className)}>
       <CardContent className={cn(
-        "flex items-center justify-center gap-3 p-3 text-center",
-        isShareCard ? "flex-row" : "flex-col"
+        "flex items-center justify-center gap-3 text-center",
+        isShareCard ? "flex-row p-5" : "flex-col p-3"
       )}>
-        <div className={cn("flex items-center justify-center rounded-full", iconBgColor, isShareCard ? "h-10 w-10" : "h-10 w-10")}>
-          <Icon className={cn("text-white", isShareCard ? "h-5 w-5" : "h-5 w-5")} />
+        <div className={cn("flex h-10 w-10 items-center justify-center rounded-full", iconBgColor)}>
+          <Icon className="h-5 w-5 text-white" />
         </div>
         <p className="text-sm font-medium text-slate-800">{title}</p>
       </CardContent>
