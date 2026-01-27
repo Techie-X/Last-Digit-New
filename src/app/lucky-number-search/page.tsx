@@ -20,7 +20,6 @@ const generateRandomNumber = (digits: number): string => {
 
 export default function LuckyNumberSearchPage() {
   const [inputValue, setInputValue] = useState('');
-  const [submittedValue, setSubmittedValue] = useState('');
   const [gridNumbers, setGridNumbers] = useState<string[]>([]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -29,17 +28,10 @@ export default function LuckyNumberSearchPage() {
       setInputValue(value);
     }
   };
-
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (inputValue.length > 0) {
-      setSubmittedValue(inputValue);
-    }
-  };
   
   useEffect(() => {
-    if (submittedValue.length > 0) {
-      const numDigits = submittedValue.length;
+    if (inputValue.length > 0) {
+      const numDigits = inputValue.length;
       const newGridNumbers = Array(GRID_SIZE * GRID_SIZE)
         .fill(null)
         .map(() => generateRandomNumber(numDigits));
@@ -47,7 +39,7 @@ export default function LuckyNumberSearchPage() {
     } else {
         setGridNumbers([]);
     }
-  }, [submittedValue]);
+  }, [inputValue]);
 
 
   const getBoxClass = (index: number) => {
@@ -65,13 +57,13 @@ export default function LuckyNumberSearchPage() {
   };
   
   const fontSizeClass = useMemo(() => {
-    const len = submittedValue.length;
+    const len = inputValue.length;
     if (len === 5) return 'text-xs';
     if (len === 4) return 'text-sm';
     if (len === 3) return 'text-base';
     if (len === 2) return 'text-lg';
     return 'text-xl';
-  }, [submittedValue]);
+  }, [inputValue]);
 
   return (
     <div className="flex min-h-screen w-full flex-col bg-white text-black">
@@ -87,23 +79,18 @@ export default function LuckyNumberSearchPage() {
         <div className="w-10" />
       </header>
       
-      <form onSubmit={handleSubmit}>
-        <div className="p-4 flex items-center gap-4 border-b">
-            <label htmlFor="search-number" className="font-bold text-black shrink-0">SEARCH</label>
-            <Input
-              id="search-number"
-              type="text"
-              placeholder="Enter 1-5 digits"
-              value={inputValue}
-              onChange={handleInputChange}
-              className="w-full bg-white border-gray-400 text-black placeholder:text-gray-500 focus:ring-orange-500 rounded-md"
-              maxLength={5}
-            />
-             <Button type="submit" className="bg-orange-500 hover:bg-orange-600 text-white px-6">
-                Search
-            </Button>
-        </div>
-      </form>
+      <div className="p-4 flex items-center gap-4 border-b">
+          <label htmlFor="search-number" className="font-bold text-black shrink-0">SEARCH</label>
+          <Input
+            id="search-number"
+            type="text"
+            placeholder="Enter 1-5 digits"
+            value={inputValue}
+            onChange={handleInputChange}
+            className="w-full bg-white border-gray-400 text-black placeholder:text-gray-500 focus:ring-orange-500 rounded-md"
+            maxLength={5}
+          />
+      </div>
 
       <main className="flex-1 p-4 overflow-y-auto">
         <div className="mx-auto max-w-xl">
