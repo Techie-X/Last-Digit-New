@@ -47,7 +47,7 @@ export default function LastNumberFinderPage() {
         setLoading(true);
         try {
             const jodiCollectionRef = collection(db, 'jodiData');
-            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(30));
+            const q = query(jodiCollectionRef, orderBy('createdAt', 'desc'), limit(90));
             const querySnapshot = await getDocs(q);
 
             const data: RowData[] = [];
@@ -110,9 +110,9 @@ export default function LastNumberFinderPage() {
             <Table className="border-collapse">
               <TableHeader className="sticky top-0 bg-white z-10">
                 <TableRow className="hover:bg-transparent">
-                  <TableHead className="w-[100px] text-white font-semibold bg-[#F54927] text-center text-[14px] p-1 h-10 border-r border-b border-black">DATE</TableHead>
+                  <TableHead className="w-[100px] text-white font-semibold bg-[#F54927] text-center text-[15.5px] p-1 h-10 border-r border-b border-black">DATE</TableHead>
                   {timeSlots.map((slot, index) => (
-                    <TableHead key={slot} className={`w-[60px] text-white font-semibold bg-[#F54927] text-center text-[14px] p-1 h-10 border-b border-black ${index < timeSlots.length - 1 ? 'border-r border-black' : ''}`}>{slot}</TableHead>
+                    <TableHead key={slot} className={`w-[60px] text-white font-semibold bg-[#F54927] text-center text-[15.5px] p-1 h-10 border-b border-black ${index < timeSlots.length - 1 ? 'border-r border-black' : ''}`}>{slot}</TableHead>
                   ))}
                 </TableRow>
               </TableHeader>
@@ -129,7 +129,7 @@ export default function LastNumberFinderPage() {
                       const number = times[slot]?.lastNumber || '';
                       const isHighlighted = searchQuery && number.includes(searchQuery);
                       return (
-                        <TableCell key={slot} className={`text-center text-[18px] p-2 font-medium ${index < timeSlots.length - 1 ? 'border-r border-black' : ''}`}>
+                        <TableCell key={slot} className={`text-center text-[20px] p-2 font-medium ${index < timeSlots.length - 1 ? 'border-r border-black' : ''}`}>
                            <span className={`transition-all duration-300 ${isHighlighted ? 'bg-yellow-400 text-black px-2 py-1 rounded-md' : 'text-gray-800'}`}>
                             {number || '-'}
                            </span>
