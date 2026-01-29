@@ -3,6 +3,7 @@
   "host": "studio--lucky-sevens-imqul.us-central1.hosted.app",
   "name": "LAST DIGIT",
   "launcherName": "LAST",
+  "displayMode": "edgeToEdge",
   "themeColor": "#2a3a7c",
   "navigationColor": "#000000",
   "navigationColorDark": "#000000",

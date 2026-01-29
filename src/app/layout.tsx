@@ -9,6 +9,11 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icon.png',
   },
+  viewport: {
+    width: 'device-width',
+    initialScale: 1,
+    viewportFit: 'cover',
+  },
 };
 
 export default function RootLayout({
