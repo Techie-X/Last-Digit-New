@@ -1,6 +1,6 @@
 // Import the functions you need from the SDKs you need
 import { initializeApp, getApps, getApp, type FirebaseApp } from "firebase/app";
-import { getFirestore, initializeFirestore, memoryLocalCache, type Firestore } from "firebase/firestore";
+import { initializeFirestore, persistentLocalCache, persistentMultipleTabManager, type Firestore } from "firebase/firestore";
 import { getAuth, type Auth } from "firebase/auth";
 
 // Your web app's Firebase configuration
@@ -34,8 +34,13 @@ export function getDb(): Firestore {
     }
 
     if (!db) {
+        // Implementing persistent local cache to significantly reduce Firestore reads.
+        // This stores data on the user's device, preventing "Rate exceeded"
+        // errors by minimizing hits to the database.
         db = initializeFirestore(app, {
-            localCache: memoryLocalCache(),
+            localCache: persistentLocalCache({
+                tabManager: persistentMultipleTabManager()
+            }),
         });
     }
     

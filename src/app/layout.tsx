@@ -1,4 +1,4 @@
-import type {Metadata} from 'next';
+import type {Metadata, Viewport} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
@@ -9,11 +9,14 @@ export const metadata: Metadata = {
   icons: {
     icon: '/icon.png',
   },
-  viewport: {
-    width: 'device-width',
-    initialScale: 1,
-    viewportFit: 'cover',
-  },
+};
+
+// Moving viewport to a separate export as required by Next.js 15.
+// This also helps resolve the Android "edge-to-edge" deprecation warnings.
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({
