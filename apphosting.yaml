@@ -2,9 +2,9 @@
 # https://firebase.google.com/docs/app-hosting/configure
 
 runConfig:
-  # Increased memory to handle higher traffic volume and build processes.
+  # Increased memory to handle build processes and high traffic volume.
   memory: 1024MiB
   # Increased maxInstances to allow the app to scale with your high volume of requests.
   maxInstances: 20
-  # minInstances: 1 ensures a warm instance is always available, preventing rollout timeouts.
+  # minInstances: 1 ensures a warm instance is always available, preventing rollout timeouts and cold starts.
   minInstances: 1

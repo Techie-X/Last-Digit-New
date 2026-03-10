@@ -13,10 +13,10 @@ export function InfoCard({ icon: Icon, title, className, iconBgColor }: InfoCard
   const isShareCard = className?.includes('share-card');
 
   return (
-    <Card className={cn("rounded-lg border-none bg-white shadow-lg", className)}>
+    <Card className={cn("rounded-[7px] border-none bg-white shadow-lg", className)}>
       <CardContent className={cn(
         "flex items-center justify-center gap-3 text-center",
-        isShareCard ? "flex-row p-5" : "flex-col p-3"
+        isShareCard ? "flex-row p-[5px]" : "flex-col p-[5px]"
       )}>
         <div className={cn("flex h-10 w-10 items-center justify-center rounded-full", iconBgColor)}>
           <Icon className="h-5 w-5 text-white" />

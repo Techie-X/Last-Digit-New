@@ -65,7 +65,7 @@ export default function Home() {
 
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c]">
+    <div className="flex min-h-screen w-full flex-col bg-gradient-to-b from-[#2a3a7c] to-[#1e2a5c] pt-10 md:pt-0">
       <Header />
       <main className="flex-1 px-4 py-2 sm:px-6">
         <div className="mx-auto max-w-md space-y-4">
