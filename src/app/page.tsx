@@ -73,7 +73,7 @@ export default function Home() {
             <Link href="/jodi-finder" className="mb-4">
               <InfoCard
                 icon={Search}
-                title="First Prize Last Jodi Number"
+                title={<>First Prize Last Jodi<br />Number</>}
                 iconBgColor="bg-pink-500"
               />
             </Link>
