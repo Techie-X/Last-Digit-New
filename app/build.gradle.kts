@@ -13,10 +13,10 @@ android {
 
     defaultConfig {
         applicationId = "jp.lastdigit.com"
-        minSdk = 21
+        minSdk = 24
         targetSdk = 35
-        versionCode = 41
-        versionName = "4.1"
+        versionCode = 42
+        versionName = "4.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
