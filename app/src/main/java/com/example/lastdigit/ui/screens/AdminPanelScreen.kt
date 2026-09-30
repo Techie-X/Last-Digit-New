@@ -1,0 +1,316 @@
+package com.example.lastdigit.ui.screens
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.example.lastdigit.ui.components.TopHeader
+import com.example.lastdigit.ui.theme.OrangePrimary
+import com.example.lastdigit.ui.theme.TextDark
+import com.example.lastdigit.viewmodel.MainViewModel
+import kotlinx.coroutines.launch
+import java.text.SimpleDateFormat
+import java.util.Calendar
+import java.util.Date
+import java.util.Locale
+
+@Composable
+fun AdminPanelScreen(
+    viewModel: MainViewModel,
+    onLogout: () -> Unit,
+    onBackClick: () -> Unit
+) {
+    val scope = rememberCoroutineScope()
+    val scrollState = rememberScrollState()
+
+    val todayFormatted = remember { SimpleDateFormat("dd-MM-yy", Locale.US).format(Date()) }
+    val yesterdayFormatted = remember {
+        val cal = Calendar.getInstance()
+        cal.add(Calendar.DAY_OF_YEAR, -1)
+        SimpleDateFormat("dd-MM-yy", Locale.US).format(cal.time)
+    }
+    var selectedDate by remember { mutableStateOf(todayFormatted) }
+
+    BackHandler {
+        onBackClick()
+    }
+
+    var jodi11AM by remember { mutableStateOf("") }
+    var last11AM by remember { mutableStateOf("") }
+
+    var jodi12PM by remember { mutableStateOf("") }
+    var last12PM by remember { mutableStateOf("") }
+
+    var jodi04PM by remember { mutableStateOf("") }
+    var last04PM by remember { mutableStateOf("") }
+
+    var jodi07PM by remember { mutableStateOf("") }
+    var last07PM by remember { mutableStateOf("") }
+
+    var jodi09PM by remember { mutableStateOf("") }
+    var last09PM by remember { mutableStateOf("") }
+
+    var statusMessage by remember { mutableStateOf<String?>(null) }
+
+    LaunchedEffect(selectedDate) {
+        val record = viewModel.getRecordForDate(selectedDate)
+        if (record != null) {
+            jodi11AM = record.jodi11AM
+            last11AM = record.last11AM
+
+            jodi12PM = record.jodi12PM
+            last12PM = record.last12PM
+
+            jodi04PM = record.jodi04PM
+            last04PM = record.last04PM
+
+            jodi07PM = record.jodi07PM
+            last07PM = record.last07PM
+
+            jodi09PM = record.jodi09PM
+            last09PM = record.last09PM
+        } else {
+            jodi11AM = ""
+            last11AM = ""
+            jodi12PM = ""
+            last12PM = ""
+            jodi04PM = ""
+            last04PM = ""
+            jodi07PM = ""
+            last07PM = ""
+            jodi09PM = ""
+            last09PM = ""
+        }
+    }
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color(0xFFF3F4F6))
+    ) {
+        TopHeader(
+            title = "Admin Panel",
+            onBackClick = onBackClick
+        )
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScroll(scrollState)
+                .padding(16.dp)
+        ) {
+            Card(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(8.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "Manage Daily Numbers",
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = TextDark
+                        )
+                        OutlinedButton(
+                            onClick = {
+                                viewModel.logoutAdmin()
+                                onLogout()
+                            },
+                            shape = RoundedCornerShape(4.dp)
+                        ) {
+                            Text("Logout", fontSize = 12.sp, color = Color.Red)
+                        }
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Text(text = "Date (dd-MM-yy):", fontSize = 13.sp, fontWeight = FontWeight.Medium, color = TextDark)
+                    Spacer(modifier = Modifier.height(4.dp))
+                    OutlinedTextField(
+                        value = selectedDate,
+                        onValueChange = { selectedDate = it },
+                        singleLine = true,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("admin_date_input"),
+                        colors = OutlinedTextFieldDefaults.colors(
+                            focusedTextColor = TextDark,
+                            unfocusedTextColor = TextDark,
+                            focusedContainerColor = Color.White,
+                            unfocusedContainerColor = Color.White
+                        )
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        AssistChip(
+                            onClick = { selectedDate = todayFormatted },
+                            label = { Text("Today ($todayFormatted)", fontSize = 12.sp) }
+                        )
+                        AssistChip(
+                            onClick = { selectedDate = yesterdayFormatted },
+                            label = { Text("Yesterday ($yesterdayFormatted)", fontSize = 12.sp) }
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    val slots = listOf(
+                        Triple("11 AM", jodi11AM to { s: String -> jodi11AM = s.filter { it.isDigit() }.take(2) }, last11AM to { s: String -> last11AM = s.filter { it.isDigit() }.take(1) }),
+                        Triple("12 PM", jodi12PM to { s: String -> jodi12PM = s.filter { it.isDigit() }.take(2) }, last12PM to { s: String -> last12PM = s.filter { it.isDigit() }.take(1) }),
+                        Triple("04 PM", jodi04PM to { s: String -> jodi04PM = s.filter { it.isDigit() }.take(2) }, last04PM to { s: String -> last04PM = s.filter { it.isDigit() }.take(1) }),
+                        Triple("07 PM", jodi07PM to { s: String -> jodi07PM = s.filter { it.isDigit() }.take(2) }, last07PM to { s: String -> last07PM = s.filter { it.isDigit() }.take(1) }),
+                        Triple("09 PM", jodi09PM to { s: String -> jodi09PM = s.filter { it.isDigit() }.take(2) }, last09PM to { s: String -> last09PM = s.filter { it.isDigit() }.take(1) })
+                    )
+
+                    slots.forEach { (time, jodiState, lastState) ->
+                        Card(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(vertical = 8.dp),
+                            shape = RoundedCornerShape(6.dp),
+                            colors = CardDefaults.cardColors(containerColor = Color(0xFFFAFAFA)),
+                            elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = time,
+                                    fontSize = 15.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = TextDark
+                                )
+                                Spacer(modifier = Modifier.height(8.dp))
+
+                                Row(
+                                    modifier = Modifier.fillMaxWidth(),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(text = "Jodi (2 digits)", fontSize = 11.sp, color = Color.Gray)
+                                        OutlinedTextField(
+                                            value = jodiState.first,
+                                            onValueChange = jodiState.second,
+                                            singleLine = true,
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedTextColor = TextDark,
+                                                unfocusedTextColor = TextDark,
+                                                focusedContainerColor = Color.White,
+                                                unfocusedContainerColor = Color.White
+                                            )
+                                        )
+                                    }
+
+                                    Column(modifier = Modifier.weight(1f)) {
+                                        Text(text = "Last (1 digit)", fontSize = 11.sp, color = Color.Gray)
+                                        OutlinedTextField(
+                                            value = lastState.first,
+                                            onValueChange = lastState.second,
+                                            singleLine = true,
+                                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                            modifier = Modifier.fillMaxWidth(),
+                                            colors = OutlinedTextFieldDefaults.colors(
+                                                focusedTextColor = TextDark,
+                                                unfocusedTextColor = TextDark,
+                                                focusedContainerColor = Color.White,
+                                                unfocusedContainerColor = Color.White
+                                            )
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    if (statusMessage != null) {
+                        Spacer(modifier = Modifier.height(12.dp))
+                        Text(
+                            text = statusMessage!!,
+                            color = Color(0xFF15803D),
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                viewModel.saveAdminData(
+                                    date = selectedDate,
+                                    jodi11AM = jodi11AM, last11AM = last11AM,
+                                    jodi12PM = jodi12PM, last12PM = last12PM,
+                                    jodi04PM = jodi04PM, last04PM = last04PM,
+                                    jodi07PM = jodi07PM, last07PM = last07PM,
+                                    jodi09PM = jodi09PM, last09PM = last09PM
+                                )
+                                statusMessage = "Data for $selectedDate saved successfully!"
+                            }
+                        },
+                        shape = RoundedCornerShape(6.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangePrimary),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("admin_save_button")
+                    ) {
+                        Text(
+                            text = "Save Data",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 15.sp
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
