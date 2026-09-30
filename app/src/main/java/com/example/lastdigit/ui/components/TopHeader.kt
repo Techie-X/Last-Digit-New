@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material3.Icon
@@ -33,13 +34,14 @@ fun TopHeader(
         modifier = modifier
             .fillMaxWidth()
             .background(NavyPrimary)
-            .padding(horizontal = 8.dp, vertical = 12.dp),
+            .statusBarsPadding()
+            .padding(start = 8.dp, end = 12.dp, top = 18.dp, bottom = 14.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         IconButton(
             onClick = onBackClick,
             modifier = Modifier
-                .size(40.dp)
+                .size(48.dp)
                 .testTag("back_button")
         ) {
             Icon(

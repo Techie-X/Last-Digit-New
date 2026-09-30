@@ -1,8 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
-<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item
-        android:width="72dp"
-        android:height="72dp"
-        android:drawable="@drawable/app_logo_target_1784719330901"
-        android:gravity="center" />
-</layer-list>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Orange Circle (exact OrangePrimary #FF6A00) -->
+    <path
+        android:fillColor="#FF6A00"
+        android:pathData="M 54,24 A 30,30 0 1,0 54,84 A 30,30 0 1,0 54,24 Z" />
+
+    <!-- Outer Concentric White Ring (radius 21 = 0.70 * 30) -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M 54,33 A 21,21 0 1,0 54,75 A 21,21 0 1,0 54,33 Z" />
+
+    <!-- Inner Concentric White Ring (radius 15 = 0.50 * 30) -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:fillColor="#00000000"
+        android:pathData="M 54,39 A 15,15 0 1,0 54,69 A 15,15 0 1,0 54,39 Z" />
+
+    <!-- Vertical Crosshair (center.x = 54, length = 0.90 * 30 = 27 each side) -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 54,27 L 54,81" />
+
+    <!-- Horizontal Crosshair (center.y = 54, length = 0.90 * 30 = 27 each side) -->
+    <path
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:strokeLineCap="round"
+        android:pathData="M 27,54 L 81,54" />
+
+    <!-- Center White Dot (radius 4.8 = 0.16 * 30) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M 54,49.2 A 4.8,4.8 0 1,0 54,58.8 A 4.8,4.8 0 1,0 54,49.2 Z" />
+</vector>
