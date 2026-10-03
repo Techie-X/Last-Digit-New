@@ -309,6 +309,38 @@ fun AdminPanelScreen(
                             fontSize = 15.sp
                         )
                     }
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedButton(
+                        onClick = {
+                            scope.launch {
+                                viewModel.deleteAdminData(selectedDate)
+                                jodi11AM = ""
+                                last11AM = ""
+                                jodi12PM = ""
+                                last12PM = ""
+                                jodi04PM = ""
+                                last04PM = ""
+                                jodi07PM = ""
+                                last07PM = ""
+                                jodi09PM = ""
+                                last09PM = ""
+                                statusMessage = "Data for $selectedDate cleared/deleted!"
+                            }
+                        },
+                        shape = RoundedCornerShape(6.dp),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("admin_delete_button")
+                    ) {
+                        Text(
+                            text = "Clear / Delete Date Record",
+                            color = Color(0xFFDC2626),
+                            fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        )
+                    }
                 }
             }
         }

@@ -186,53 +186,32 @@ class JodiRepository(private val dao: JodiDao) {
         return null
     }
 
-    suspend fun seedInitialDataIfNeeded() {
-        val todayStr = SimpleDateFormat("dd-MM-yy", Locale.US).format(Date())
-        if (dao.getCount() < 5 || dao.getRecordByDate(todayStr) == null) {
-            val sampleRecords = generateSampleRecords()
-            for (record in sampleRecords) {
-                if (dao.getRecordByDate(record.date) == null) {
-                    dao.insertOrUpdate(record)
-                }
-            }
+    suspend fun deleteRecordByDate(date: String) {
+        dao.deleteByDate(date)
+        try {
+            db.collection("jodiData").document(date).delete()
+        } catch (e: Exception) {
+            Log.e("JodiRepository", "Error deleting from Firestore", e)
         }
     }
 
-    private fun generateSampleRecords(): List<JodiEntity> {
-        val calendar = Calendar.getInstance()
-        val dateFormat = SimpleDateFormat("dd-MM-yy", Locale.US)
-        val list = mutableListOf<JodiEntity>()
+    suspend fun seedInitialDataIfNeeded() {
+        // Clean up any previously auto-generated dummy sample records (e.g. 03-10-26 with sample 42/89)
+        cleanSampleDummyRecords()
+        // Never auto-generate dummy values for today or future dates so only manual Admin data appears.
+    }
 
-        val sampleJodis = listOf("42", "89", "15", "73", "08", "91", "34", "62", "50", "27")
-        val sampleLasts = listOf("2", "9", "5", "3", "8", "1", "4", "2", "0", "7")
-
-        for (i in 0 until 10) {
-            val dateStr = dateFormat.format(calendar.time)
-            val timeOffset = calendar.timeInMillis
-
-            val idx1 = (i * 2) % sampleJodis.size
-            val idx2 = (i * 2 + 1) % sampleJodis.size
-            val idx3 = (i * 2 + 2) % sampleJodis.size
-            val idx4 = (i * 2 + 3) % sampleJodis.size
-            val idx5 = (i * 2 + 4) % sampleJodis.size
-
-            val record = JodiEntity(
-                date = dateStr,
-                jodi11AM = sampleJodis[idx1],
-                last11AM = sampleLasts[idx1],
-                jodi12PM = sampleJodis[idx2],
-                last12PM = sampleLasts[idx2],
-                jodi04PM = sampleJodis[idx3],
-                last04PM = sampleLasts[idx3],
-                jodi07PM = sampleJodis[idx4],
-                last07PM = sampleLasts[idx4],
-                jodi09PM = sampleJodis[idx5],
-                last09PM = sampleLasts[idx5],
-                createdAt = timeOffset
-            )
-            list.add(record)
-            calendar.add(Calendar.DAY_OF_YEAR, -1)
+    private suspend fun cleanSampleDummyRecords() {
+        try {
+            val dummyDates = listOf("03-10-26", "03/10/2026", "03-10-2026")
+            for (d in dummyDates) {
+                val rec = dao.getRecordByDate(d)
+                if (rec != null && rec.jodi11AM == "42" && rec.jodi12PM == "89") {
+                    dao.deleteByDate(d)
+                }
+            }
+        } catch (e: Exception) {
+            Log.e("JodiRepository", "Error cleaning dummy records", e)
         }
-        return list
     }
 }

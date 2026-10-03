@@ -107,6 +107,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         return repository.getRecordByDate(date)
     }
 
+    suspend fun deleteAdminData(date: String) {
+        repository.deleteRecordByDate(date)
+    }
+
     // Number Permutation Generator
     fun generatePermutations(input: String): List<String> {
         if (input.isBlank() || input.length > 4) return emptyList()

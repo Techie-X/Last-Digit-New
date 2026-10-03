@@ -9,14 +9,14 @@ plugins {
 
 android {
     namespace = "com.example.lastdigit"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "jp.lastdigit.com"
         minSdk = 24
-        targetSdk = 35
-        versionCode = 42
-        versionName = "4.2"
+        targetSdk = 36
+        versionCode = 44
+        versionName = "4.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -38,7 +38,8 @@ android {
 
     buildTypes {
         release {
-            isMinifyEnabled = false
+            isMinifyEnabled = true
+            isShrinkResources = true
             signingConfig = signingConfigs.getByName("release")
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
