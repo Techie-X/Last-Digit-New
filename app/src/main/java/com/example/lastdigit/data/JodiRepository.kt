@@ -59,7 +59,9 @@ class JodiRepository(private val dao: JodiDao) {
     fun startFirestoreSync(scope: CoroutineScope) {
         if (snapshotListener != null) return
         try {
+            val sampleJodis = setOf("42", "89", "15", "73", "08", "91", "34", "62", "50", "27")
             snapshotListener = db.collection("jodiData")
+                .limit(60)
                 .addSnapshotListener { snapshot, error ->
                     if (error != null) {
                         Log.e("JodiRepository", "Firestore snapshot listener error: ${error.code} - ${error.message}")
@@ -69,7 +71,21 @@ class JodiRepository(private val dao: JodiDao) {
                     if (snapshot != null && !snapshot.isEmpty) {
                         scope.launch(Dispatchers.IO) {
                             val firestoreEntities = snapshot.documents.mapNotNull { doc ->
-                                parseFirestoreDocument(doc.id, doc.data)
+                                val entity = parseFirestoreDocument(doc.id, doc.data)
+                                if (entity != null) {
+                                    val matches = listOf(
+                                        entity.jodi11AM, entity.jodi12PM,
+                                        entity.jodi04PM, entity.jodi07PM, entity.jodi09PM
+                                    ).count { it in sampleJodis }
+                                    // Never import old auto-generated sample records
+                                    if (matches >= 3) {
+                                        null
+                                    } else {
+                                        entity
+                                    }
+                                } else {
+                                    null
+                                }
                             }
 
                             if (firestoreEntities.isNotEmpty()) {
@@ -196,22 +212,33 @@ class JodiRepository(private val dao: JodiDao) {
     }
 
     suspend fun seedInitialDataIfNeeded() {
-        // Clean up any previously auto-generated dummy sample records (e.g. 03-10-26 with sample 42/89)
-        cleanSampleDummyRecords()
-        // Never auto-generate dummy values for today or future dates so only manual Admin data appears.
+        // Automatically purge any previously auto-generated dummy sample records across all dates
+        cleanAllSampleDummyRecords()
+        // NEVER auto-generate dummy values for today or future dates so only manual Admin data appears.
     }
 
-    private suspend fun cleanSampleDummyRecords() {
+    suspend fun cleanAllSampleDummyRecords() {
         try {
-            val dummyDates = listOf("03-10-26", "03/10/2026", "03-10-2026")
-            for (d in dummyDates) {
-                val rec = dao.getRecordByDate(d)
-                if (rec != null && rec.jodi11AM == "42" && rec.jodi12PM == "89") {
-                    dao.deleteByDate(d)
+            val sampleJodis = setOf("42", "89", "15", "73", "08", "91", "34", "62", "50", "27")
+            val allRecords = dao.getAllRecordsList()
+            for (rec in allRecords) {
+                val matches = listOf(
+                    rec.jodi11AM, rec.jodi12PM,
+                    rec.jodi04PM, rec.jodi07PM, rec.jodi09PM
+                ).count { it in sampleJodis }
+                if (matches >= 3) {
+                    dao.deleteByDate(rec.date)
+                    try {
+                        db.collection("jodiData").document(rec.date).delete()
+                    } catch (_: Exception) {}
                 }
             }
         } catch (e: Exception) {
-            Log.e("JodiRepository", "Error cleaning dummy records", e)
+            Log.e("JodiRepository", "Error cleaning all dummy records", e)
         }
+    }
+
+    suspend fun purgeAllRecords() {
+        dao.deleteAll()
     }
 }

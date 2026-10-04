@@ -111,6 +111,14 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         repository.deleteRecordByDate(date)
     }
 
+    suspend fun cleanAllDummyData() {
+        repository.cleanAllSampleDummyRecords()
+    }
+
+    suspend fun purgeAllData() {
+        repository.purgeAllRecords()
+    }
+
     // Number Permutation Generator
     fun generatePermutations(input: String): List<String> {
         if (input.isBlank() || input.length > 4) return emptyList()

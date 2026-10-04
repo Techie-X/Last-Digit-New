@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Modern edge-to-edge application theme compatible with Android 15 (SDK 35+) -->
+    <style name="Theme.LastDigit" parent="@android:style/Theme.Material.Light.NoActionBar">
+        <!-- Edge-to-edge is handled dynamically via enableEdgeToEdge() and Compose insets -->
+    </style>
+</resources>

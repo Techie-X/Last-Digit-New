@@ -14,6 +14,9 @@ interface JodiDao {
     @Query("SELECT * FROM jodi_records WHERE date = :date LIMIT 1")
     suspend fun getRecordByDate(date: String): JodiEntity?
 
+    @Query("SELECT * FROM jodi_records")
+    suspend fun getAllRecordsList(): List<JodiEntity>
+
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertOrUpdate(record: JodiEntity)
 

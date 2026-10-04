@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
@@ -122,6 +123,7 @@ fun AdminPanelScreen(
     Column(
         modifier = Modifier
             .fillMaxSize()
+            .navigationBarsPadding()
             .background(Color(0xFFF3F4F6))
     ) {
         TopHeader(
@@ -338,6 +340,53 @@ fun AdminPanelScreen(
                             text = "Clear / Delete Date Record",
                             color = Color(0xFFDC2626),
                             fontWeight = FontWeight.Bold,
+                            fontSize = 14.sp
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                viewModel.cleanAllDummyData()
+                                val rec = viewModel.getRecordForDate(selectedDate)
+                                if (rec != null) {
+                                    jodi11AM = rec.jodi11AM
+                                    last11AM = rec.last11AM
+                                    jodi12PM = rec.jodi12PM
+                                    last12PM = rec.last12PM
+                                    jodi04PM = rec.jodi04PM
+                                    last04PM = rec.last04PM
+                                    jodi07PM = rec.jodi07PM
+                                    last07PM = rec.last07PM
+                                    jodi09PM = rec.jodi09PM
+                                    last09PM = rec.last09PM
+                                } else {
+                                    jodi11AM = ""
+                                    last11AM = ""
+                                    jodi12PM = ""
+                                    last12PM = ""
+                                    jodi04PM = ""
+                                    last04PM = ""
+                                    jodi07PM = ""
+                                    last07PM = ""
+                                    jodi09PM = ""
+                                    last09PM = ""
+                                }
+                                statusMessage = "All auto-filled dummy sample data has been completely wiped!"
+                            }
+                        },
+                        shape = RoundedCornerShape(6.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4B5563)),
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .testTag("admin_clean_dummy_button")
+                    ) {
+                        Text(
+                            text = "Purge All Auto-Filled Dummy Data",
+                            color = Color.White,
+                            fontWeight = FontWeight.SemiBold,
                             fontSize = 14.sp
                         )
                     }
