@@ -2,11 +2,15 @@ package com.example.lastdigit.data
 
 import android.util.Log
 import com.google.firebase.Timestamp
+import com.google.firebase.firestore.DocumentChange
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Calendar
@@ -29,6 +33,63 @@ class JodiRepository(private val dao: JodiDao) {
         instance
     }
     private var snapshotListener: ListenerRegistration? = null
+    private var configListener: ListenerRegistration? = null
+
+    private val _appUpdateConfig = MutableStateFlow<AppUpdateConfig?>(null)
+    val appUpdateConfig: StateFlow<AppUpdateConfig?> = _appUpdateConfig.asStateFlow()
+
+    fun startUpdateConfigSync() {
+        if (configListener != null) return
+        try {
+            configListener = db.collection("appConfig").document("updateConfig")
+                .addSnapshotListener { snapshot, error ->
+                    if (error != null) {
+                        Log.e("JodiRepository", "Error fetching update config: ${error.message}")
+                        return@addSnapshotListener
+                    }
+                    if (snapshot != null && snapshot.exists()) {
+                        val minVersion = snapshot.getLong("minVersionCode") ?: 1L
+                        val latestCode = snapshot.getLong("latestVersionCode") ?: 47L
+                        val latestName = snapshot.getString("latestVersionName") ?: "4.7"
+                        val title = snapshot.getString("updateTitle") ?: "Update Available"
+                        val message = snapshot.getString("updateMessage") ?: "A new version of LAST DIGIT is available on Google Play. Please update now to continue enjoying fast and accurate results."
+                        val mandatory = snapshot.getBoolean("isMandatory") ?: false
+                        val url = snapshot.getString("playStoreUrl") ?: "https://play.google.com/store/apps/details?id=jp.lastdigit.com"
+                        _appUpdateConfig.value = AppUpdateConfig(
+                            minVersionCode = minVersion,
+                            latestVersionCode = latestCode,
+                            latestVersionName = latestName,
+                            updateTitle = title,
+                            updateMessage = message,
+                            isMandatory = mandatory,
+                            playStoreUrl = url
+                        )
+                    }
+                }
+        } catch (e: Exception) {
+            Log.e("JodiRepository", "Error setting up update config listener", e)
+        }
+    }
+
+    suspend fun saveUpdateConfig(config: AppUpdateConfig) {
+        try {
+            val docRef = db.collection("appConfig").document("updateConfig")
+            val data = mapOf(
+                "minVersionCode" to config.minVersionCode,
+                "latestVersionCode" to config.latestVersionCode,
+                "latestVersionName" to config.latestVersionName,
+                "updateTitle" to config.updateTitle,
+                "updateMessage" to config.updateMessage,
+                "isMandatory" to config.isMandatory,
+                "playStoreUrl" to config.playStoreUrl,
+                "updatedAt" to Timestamp.now()
+            )
+            docRef.set(data)
+            _appUpdateConfig.value = config
+        } catch (e: Exception) {
+            Log.e("JodiRepository", "Error saving update config to Firestore", e)
+        }
+    }
 
     suspend fun getRecordByDate(date: String): JodiEntity? = dao.getRecordByDate(date)
 
@@ -46,9 +107,18 @@ class JodiRepository(private val dao: JodiDao) {
                 "07 PM" to mapOf("jodi" to record.jodi07PM, "lastNumber" to record.last07PM),
                 "09 PM" to mapOf("jodi" to record.jodi09PM, "lastNumber" to record.last09PM)
             )
+            val dateMs = parseDateToTimestamp(record.date) ?: System.currentTimeMillis()
             val data = mapOf(
-                "createdAt" to Timestamp.now(),
-                "times" to timesMap
+                "date" to record.date,
+                "createdAt" to Timestamp(Date(dateMs)),
+                "updatedAt" to Timestamp.now(),
+                "times" to timesMap,
+                // Flat keys for compatibility with external webhooks/dashboards
+                "jodi11AM" to record.jodi11AM, "last11AM" to record.last11AM,
+                "jodi12PM" to record.jodi12PM, "last12PM" to record.last12PM,
+                "jodi04PM" to record.jodi04PM, "last04PM" to record.last04PM,
+                "jodi07PM" to record.jodi07PM, "last07PM" to record.last07PM,
+                "jodi09PM" to record.jodi09PM, "last09PM" to record.last09PM
             )
             docRef.set(data)
         } catch (e: Exception) {
@@ -59,38 +129,42 @@ class JodiRepository(private val dao: JodiDao) {
     fun startFirestoreSync(scope: CoroutineScope) {
         if (snapshotListener != null) return
         try {
-            val sampleJodis = setOf("42", "89", "15", "73", "08", "91", "34", "62", "50", "27")
+            // Firestore is the ONLY source of truth: only Admin data uploaded to Firestore will be kept
             snapshotListener = db.collection("jodiData")
-                .limit(60)
                 .addSnapshotListener { snapshot, error ->
                     if (error != null) {
                         Log.e("JodiRepository", "Firestore snapshot listener error: ${error.code} - ${error.message}")
                         return@addSnapshotListener
                     }
 
-                    if (snapshot != null && !snapshot.isEmpty) {
+                    if (snapshot != null) {
                         scope.launch(Dispatchers.IO) {
-                            val firestoreEntities = snapshot.documents.mapNotNull { doc ->
+                            val validFirestoreDates = mutableSetOf<String>()
+
+                            // Insert/update records that exist in Firestore
+                            for (doc in snapshot.documents) {
                                 val entity = parseFirestoreDocument(doc.id, doc.data)
                                 if (entity != null) {
-                                    val matches = listOf(
-                                        entity.jodi11AM, entity.jodi12PM,
-                                        entity.jodi04PM, entity.jodi07PM, entity.jodi09PM
-                                    ).count { it in sampleJodis }
-                                    // Never import old auto-generated sample records
-                                    if (matches >= 3) {
-                                        null
-                                    } else {
-                                        entity
-                                    }
-                                } else {
-                                    null
+                                    dao.insertOrUpdate(entity)
+                                    validFirestoreDates.add(entity.date)
                                 }
                             }
 
-                            if (firestoreEntities.isNotEmpty()) {
-                                for (entity in firestoreEntities) {
-                                    dao.insertOrUpdate(entity)
+                            // Handle deletions from Firestore
+                            for (change in snapshot.documentChanges) {
+                                if (change.type == DocumentChange.Type.REMOVED) {
+                                    dao.deleteByDate(change.document.id)
+                                    validFirestoreDates.remove(change.document.id)
+                                }
+                            }
+
+                            // Purge any local leftover/dummy dates that the Admin NEVER uploaded to Firestore
+                            if (validFirestoreDates.isNotEmpty()) {
+                                val localRecords = dao.getAllRecordsList()
+                                for (local in localRecords) {
+                                    if (local.date !in validFirestoreDates) {
+                                        dao.deleteByDate(local.date)
+                                    }
                                 }
                             }
                         }
@@ -105,9 +179,9 @@ class JodiRepository(private val dao: JodiDao) {
         if (data == null) return null
 
         val dateFromData = data["date"]?.toString()
-        val rawDateStr = if (!dateFromData.isNullOrBlank()) dateFromData else docId
+        val rawDateStr = if (!dateFromData.isNullOrBlank()) dateFromData.trim() else docId.trim()
 
-        val parsedDateMs = parseDateToTimestamp(rawDateStr) ?: parseDateToTimestamp(docId)
+        val parsedDateMs = parseDateToTimestamp(rawDateStr) ?: parseDateToTimestamp(docId.trim())
 
         // If neither docId nor data["date"] is a valid date format, filter out this document
         if (parsedDateMs == null) {
@@ -134,7 +208,16 @@ class JodiRepository(private val dao: JodiDao) {
                 if (!valStr.isNullOrEmpty()) return valStr
             }
             for (key in keys) {
-                val rootVal = (data["${key}_jodi"] ?: data["jodi_$key"] ?: data["jodi$key"])?.toString()
+                val keyNoSpace = key.replace(" ", "")
+                val rootVal = (
+                    data[key] ?:
+                    data["jodi$keyNoSpace"] ?:
+                    data["jodi_$keyNoSpace"] ?:
+                    data["${keyNoSpace}_jodi"] ?:
+                    data["jodi$key"] ?:
+                    data["jodi_$key"] ?:
+                    data["${key}_jodi"]
+                )?.toString()
                 if (!rootVal.isNullOrEmpty()) return rootVal
             }
             return ""
@@ -147,7 +230,15 @@ class JodiRepository(private val dao: JodiDao) {
                 if (!valStr.isNullOrEmpty()) return valStr
             }
             for (key in keys) {
-                val rootVal = (data["${key}_last"] ?: data["last_$key"] ?: data["last$key"])?.toString()
+                val keyNoSpace = key.replace(" ", "")
+                val rootVal = (
+                    data["last$keyNoSpace"] ?:
+                    data["last_$keyNoSpace"] ?:
+                    data["${keyNoSpace}_last"] ?:
+                    data["last$key"] ?:
+                    data["last_$key"] ?:
+                    data["${key}_last"]
+                )?.toString()
                 if (!rootVal.isNullOrEmpty()) return rootVal
             }
             return ""
@@ -176,20 +267,23 @@ class JodiRepository(private val dao: JodiDao) {
         )
     }
 
-    private fun parseDateToTimestamp(dateStr: String): Long? {
+    fun parseDateToTimestamp(dateStr: String): Long? {
         val clean = dateStr.trim()
         val formats = listOf(
-            "dd-MM-yy",
             "dd-MM-yyyy",
+            "dd-MM-yy",
             "yyyy-MM-dd",
-            "MM-dd-yy",
-            "d-M-yy",
             "d-M-yyyy",
-            "dd/MM/yy",
+            "d-M-yy",
+            "MM-dd-yyyy",
+            "MM-dd-yy",
             "dd/MM/yyyy",
+            "dd/MM/yy",
+            "d/M/yyyy",
+            "d/M/yy",
             "yyyy/MM/dd",
-            "dd.MM.yy",
-            "dd.MM.yyyy"
+            "dd.MM.yyyy",
+            "dd.MM.yy"
         )
         for (fmt in formats) {
             try {
@@ -211,12 +305,6 @@ class JodiRepository(private val dao: JodiDao) {
         }
     }
 
-    suspend fun seedInitialDataIfNeeded() {
-        // Automatically purge any previously auto-generated dummy sample records across all dates
-        cleanAllSampleDummyRecords()
-        // NEVER auto-generate dummy values for today or future dates so only manual Admin data appears.
-    }
-
     suspend fun cleanAllSampleDummyRecords() {
         try {
             val sampleJodis = setOf("42", "89", "15", "73", "08", "91", "34", "62", "50", "27")
@@ -226,7 +314,7 @@ class JodiRepository(private val dao: JodiDao) {
                     rec.jodi11AM, rec.jodi12PM,
                     rec.jodi04PM, rec.jodi07PM, rec.jodi09PM
                 ).count { it in sampleJodis }
-                if (matches >= 3) {
+                if (matches >= 4) { // Only delete if almost all slots match the exact old test mock
                     dao.deleteByDate(rec.date)
                     try {
                         db.collection("jodiData").document(rec.date).delete()
@@ -234,7 +322,7 @@ class JodiRepository(private val dao: JodiDao) {
                 }
             }
         } catch (e: Exception) {
-            Log.e("JodiRepository", "Error cleaning all dummy records", e)
+            Log.e("JodiRepository", "Error cleaning dummy records", e)
         }
     }
 

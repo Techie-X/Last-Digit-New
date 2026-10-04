@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lastdigit.data.AppDatabase
+import com.example.lastdigit.data.AppUpdateConfig
 import com.example.lastdigit.data.JodiEntity
 import com.example.lastdigit.data.JodiRepository
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -32,13 +33,15 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val db = AppDatabase.getDatabase(application)
         repository = JodiRepository(db.jodiDao())
         
-        viewModelScope.launch {
-            repository.seedInitialDataIfNeeded()
-        }
-
         repository.startFirestoreSync(viewModelScope)
+        repository.startUpdateConfigSync()
 
         allRecords = repository.allRecords
+            .map { list ->
+                list.sortedByDescending { rec ->
+                    repository.parseDateToTimestamp(rec.date) ?: rec.createdAt
+                }
+            }
             .map { list -> filterLastTwoMonths(list) }
             .stateIn(
                 scope = viewModelScope,
@@ -60,7 +63,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         }
         val twoMonthsCutoff = cal.timeInMillis
 
-        val filtered = records.filter { it.createdAt >= twoMonthsCutoff }
+        val filtered = records.filter { rec ->
+            val dateMs = repository.parseDateToTimestamp(rec.date) ?: rec.createdAt
+            dateMs >= twoMonthsCutoff
+        }
         return if (filtered.isNotEmpty()) filtered else records.take(60)
     }
 
@@ -98,7 +104,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             last07PM = last07PM.take(1),
             jodi09PM = jodi09PM.take(2),
             last09PM = last09PM.take(1),
-            createdAt = existing?.createdAt ?: System.currentTimeMillis()
+            createdAt = existing?.createdAt ?: (repository.parseDateToTimestamp(date) ?: System.currentTimeMillis())
         )
         repository.saveRecord(record)
     }
@@ -117,6 +123,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     suspend fun purgeAllData() {
         repository.purgeAllRecords()
+    }
+
+    val appUpdateConfig: StateFlow<AppUpdateConfig?> = repository.appUpdateConfig
+
+    suspend fun saveAppUpdateConfig(config: AppUpdateConfig) {
+        repository.saveUpdateConfig(config)
     }
 
     // Number Permutation Generator

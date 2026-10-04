@@ -11,20 +11,26 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.SystemUpdate
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
+import androidx.compose.material3.Switch
+import androidx.compose.material3.SwitchDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -41,8 +47,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.example.lastdigit.data.AppUpdateConfig
 import com.example.lastdigit.ui.components.TopHeader
 import com.example.lastdigit.ui.theme.OrangePrimary
+import com.example.lastdigit.BuildConfig
 import com.example.lastdigit.ui.theme.TextDark
 import com.example.lastdigit.viewmodel.MainViewModel
 import kotlinx.coroutines.launch
@@ -88,6 +97,22 @@ fun AdminPanelScreen(
     var last09PM by remember { mutableStateOf("") }
 
     var statusMessage by remember { mutableStateOf<String?>(null) }
+
+    val currentUpdateConfig by viewModel.appUpdateConfig.collectAsStateWithLifecycle()
+
+    var minVersionCodeText by remember { mutableStateOf("47") }
+    var latestVersionNameText by remember { mutableStateOf("4.7") }
+    var updateMessageText by remember { mutableStateOf("A new version of LAST DIGIT is available on Google Play. Please update now to continue enjoying fast and accurate results.") }
+    var isMandatoryUpdate by remember { mutableStateOf(false) }
+
+    LaunchedEffect(currentUpdateConfig) {
+        currentUpdateConfig?.let {
+            minVersionCodeText = it.minVersionCode.toString()
+            latestVersionNameText = it.latestVersionName
+            updateMessageText = it.updateMessage
+            isMandatoryUpdate = it.isMandatory
+        }
+    }
 
     LaunchedEffect(selectedDate) {
         val record = viewModel.getRecordForDate(selectedDate)
@@ -387,6 +412,151 @@ fun AdminPanelScreen(
                             text = "Purge All Auto-Filled Dummy Data",
                             color = Color.White,
                             fontWeight = FontWeight.SemiBold,
+                            fontSize = 14.sp
+                        )
+                    }
+                }
+            }
+
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Play Store & In-App Update Control Card
+            Card(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(bottom = 20.dp),
+                shape = RoundedCornerShape(8.dp),
+                colors = CardDefaults.cardColors(containerColor = Color.White),
+                elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+            ) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp)
+                ) {
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.SystemUpdate,
+                            contentDescription = "Update Control",
+                            tint = OrangePrimary,
+                            modifier = Modifier.size(24.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Play Store & In-App Update Alert",
+                            fontSize = 16.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF1E3A8A)
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(4.dp))
+
+                    Text(
+                        text = "Broadcast mandatory or optional update alerts to existing users when you publish a new version on Google Play.",
+                        fontSize = 12.sp,
+                        color = Color(0xFF6B7280)
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Text(
+                        text = "Current App Build: Version ${BuildConfig.VERSION_NAME} (Code ${BuildConfig.VERSION_CODE})",
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color(0xFF374151)
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    OutlinedTextField(
+                        value = minVersionCodeText,
+                        onValueChange = { minVersionCodeText = it.filter { ch -> ch.isDigit() } },
+                        label = { Text("Minimum Version Code (e.g. 47)") },
+                        modifier = Modifier.fillMaxWidth(),
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedTextField(
+                        value = latestVersionNameText,
+                        onValueChange = { latestVersionNameText = it },
+                        label = { Text("Latest Version Name (e.g. 4.7)") },
+                        modifier = Modifier.fillMaxWidth(),
+                        singleLine = true
+                    )
+
+                    Spacer(modifier = Modifier.height(8.dp))
+
+                    OutlinedTextField(
+                        value = updateMessageText,
+                        onValueChange = { updateMessageText = it },
+                        label = { Text("Update Notification Message") },
+                        modifier = Modifier.fillMaxWidth(),
+                        maxLines = 3
+                    )
+
+                    Spacer(modifier = Modifier.height(12.dp))
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = "Force Mandatory Update",
+                                fontSize = 14.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = Color(0xFF111827)
+                            )
+                            Text(
+                                text = "Blocks app usage until user updates from Play Store",
+                                fontSize = 12.sp,
+                                color = Color(0xFF6B7280)
+                            )
+                        }
+                        Switch(
+                            checked = isMandatoryUpdate,
+                            onCheckedChange = { isMandatoryUpdate = it },
+                            colors = SwitchDefaults.colors(
+                                checkedThumbColor = OrangePrimary,
+                                checkedTrackColor = OrangePrimary.copy(alpha = 0.5f)
+                            )
+                        )
+                    }
+
+                    Spacer(modifier = Modifier.height(16.dp))
+
+                    Button(
+                        onClick = {
+                            scope.launch {
+                                val minCode = minVersionCodeText.toLongOrNull() ?: 1L
+                                val config = AppUpdateConfig(
+                                    minVersionCode = minCode,
+                                    latestVersionCode = minCode,
+                                    latestVersionName = latestVersionNameText.ifBlank { "4.7" },
+                                    updateTitle = if (isMandatoryUpdate) "Mandatory Update Required" else "Update Available",
+                                    updateMessage = updateMessageText.ifBlank { "A new version of LAST DIGIT is available on Google Play. Please update now to continue." },
+                                    isMandatory = isMandatoryUpdate,
+                                    playStoreUrl = "https://play.google.com/store/apps/details?id=jp.lastdigit.com"
+                                )
+                                viewModel.saveAppUpdateConfig(config)
+                                statusMessage = "Update alert broadcasted! Users below version $minCode will be prompted to update."
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = RoundedCornerShape(8.dp),
+                        colors = ButtonDefaults.buttonColors(containerColor = OrangePrimary)
+                    ) {
+                        Text(
+                            text = "Broadcast Update Alert to All Users",
+                            color = Color.White,
+                            fontWeight = FontWeight.Bold,
                             fontSize = 14.sp
                         )
                     }

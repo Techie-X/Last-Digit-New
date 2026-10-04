@@ -39,3 +39,6 @@
 
 # Jetpack Compose
 -keep class androidx.compose.runtime.** { *; }
+
+# Google Play Core In-App Updates
+-keep class com.google.android.play.core.** { *; }
